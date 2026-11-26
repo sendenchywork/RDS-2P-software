@@ -433,6 +433,7 @@ export class VisionPipeline {
       }
 
       this.displayPixels = displayPixels;
+      this.sim.onExternalCameraFrame?.(displayPixels, WIDTH, HEIGHT, this.sim.data.time);
       // Основное окно симулятора.
       this.drawLocalPreview();
 

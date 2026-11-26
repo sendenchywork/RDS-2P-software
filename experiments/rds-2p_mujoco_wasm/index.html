@@ -122,6 +122,16 @@
             <span class="grow"></span>
             <button id="btn-follow-blue" class="btn follow-blue" aria-pressed="false" disabled hidden>🎯 следовать</button>
           </div>
+          <details id="zenoh-panel">
+            <summary>Виртуальный робот · <span id="zenoh-status" role="status">Локальное управление</span></summary>
+            <label for="zenoh-url">Адрес Zenoh Remote API</label>
+            <div>ROS-топик этой вкладки: <code id="zenoh-topic"></code></div>
+            <input id="zenoh-url" type="url" autocomplete="off" spellcheck="false">
+            <button id="zenoh-toggle" class="btn" type="button" disabled>Передать управление ROS 2</button>
+            <div id="zenoh-command"></div>
+            <label><input id="zenoh-camera" type="checkbox" disabled> Передавать кадры открытой вкладки «Компьютерное зрение» в ROS 2</label>
+            <div id="zenoh-camera-status"></div>
+          </details>
           <details id="robot-connection">
             <summary>Реальная панда · ROS 2</summary>
             <label for="robot-rosbridge-url">Адрес rosbridge</label>
@@ -156,11 +166,6 @@
     })();
   </script>
   <script type="module" src="./src/main.js"></script>
-  <script type="module">
-    if (new URLSearchParams(location.search).has("zenoh")) {
-      import("./tools/zenoh/dist/receiver.js").catch(error => console.error("[RDS2P] Zenoh", error));
-    }
-  </script>
   <script type="module" src="./src/vision/bootstrap.js"></script>
 </body>
 </html>

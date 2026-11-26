@@ -321,6 +321,12 @@ html, body {
 .ball-color-opt { white-space: nowrap; }
 /* Блок реального робота (rosbridge) — фича PR для ROS2; в web-демо скрыт. */
 #robot-connection { display: none; font-size: .8rem; }
+#zenoh-panel { font-size: .85rem; }
+#zenoh-panel summary { cursor: pointer; padding: 6px 0; }
+#zenoh-panel label { display: block; }
+#zenoh-url { max-width: 100%; width: 20em; margin: 4px 0; }
+#zenoh-command { overflow-wrap: anywhere; }
+#toolbar[inert], #command-buttons[inert], #pose-drawer[inert] { opacity: .55; }
 #robot-connection summary { cursor: pointer; padding: 8px 0; }
 #robot-connection input { max-width: 100%; min-height: 44px; margin: 8px 0; }
 #robot-connection label { display: block; }

@@ -54,6 +54,12 @@ if [ ! -d "$APP_DIR/node_modules" ]; then
     fi
 fi
 
+# The simulator loads the Zenoh worker on demand, including its WASM asset.
+if [ -f "$APP_DIR/tools/zenoh/package-lock.json" ]; then
+    npm ci --prefix "$APP_DIR/tools/zenoh" --no-audit --no-fund
+    npm --prefix "$APP_DIR/tools/zenoh" run build
+fi
+
 # 2) стейджинг контекста
 echo "==> готовлю контекст: $STAGE"
 rm -rf "$STAGE"
@@ -76,6 +82,7 @@ tar -C "$APP_DIR" \
     --exclude='./.test' \
     --exclude='./.certs' \
     --exclude='./tools/.venv' \
+    --exclude='./tools/zenoh/node_modules' \
     --exclude='./tools/__pycache__' \
     --exclude='./.playwright-mcp' \
     --exclude='*.map' \

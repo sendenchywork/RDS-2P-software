@@ -89,6 +89,8 @@ class Handler(SimpleHTTPRequestHandler):
     timeout = 75
 
     def guess_cache(self, path: str) -> str:
+        if path == "/tools/zenoh/dist/receiver.js":
+            return "no-cache"
         if any(path.startswith(p) for p in LONG_CACHE_PREFIXES):
             return "public, max-age=31536000, immutable"
         if path.endswith(".html") or path in ("/", "") or path.startswith("/src/") or path.startswith("/assets/scenes/"):

@@ -25,19 +25,21 @@ export const UNITS_PER_RAD = 195.56959;
 // min/max — реальные окна с робота (calibrate: leg_N/positions/device_id-*),
 // zero_offset_units и reversed — строго из ftservo_ros/config/config_example.yaml
 // (проверено: таблица поз второго агента пересчитывается из этих данных 1-в-1).
+// id и limits (границы команды в units) — из config_example.yaml.
+// min/max задают шкалу ползунков и записанных нормализованных поз.
 export const MOTORS = [
-  { name: "leg_block_fl", zero: 500, min: 409, max: 590, reversed: false },
-  { name: "hip_fl",       zero: 400, min: 424, max: 581, reversed: false },
-  { name: "shin_fl",      zero: 440, min: 390, max: 632, reversed: false },
-  { name: "leg_block_fr", zero: 505, min: 427, max: 620, reversed: true },
-  { name: "hip_fr",       zero: 605, min: 451, max: 627, reversed: true },
-  { name: "shin_fr",      zero: 550, min: 458, max: 641, reversed: true },
-  { name: "leg_block_bl", zero: 495, min: 422, max: 602, reversed: true },
-  { name: "hip_bl",       zero: 415, min: 450, max: 600, reversed: false },
-  { name: "shin_bl",      zero: 363, min: 292, max: 584, reversed: false },
-  { name: "leg_block_br", zero: 530, min: 428, max: 610, reversed: false },
-  { name: "hip_br",       zero: 644, min: 455, max: 613, reversed: true },
-  { name: "shin_br",      zero: 613, min: 470, max: 647, reversed: true },
+  { id:  1, name: "leg_block_fl", zero: 500, min: 409, max: 590, reversed: false, limits: [157, 692] },
+  { id:  2, name: "hip_fl",       zero: 400, min: 424, max: 581, reversed: false, limits: [163, 769] },
+  { id:  3, name: "shin_fl",      zero: 440, min: 390, max: 632, reversed: false, limits: [297, 730] },
+  { id:  4, name: "leg_block_fr", zero: 505, min: 427, max: 620, reversed: true, limits: [376, 849] },
+  { id:  5, name: "hip_fr",       zero: 605, min: 451, max: 627, reversed: true, limits: [274, 854] },
+  { id:  6, name: "shin_fr",      zero: 550, min: 458, max: 641, reversed: true, limits: [359, 748] },
+  { id:  7, name: "leg_block_bl", zero: 495, min: 422, max: 602, reversed: true, limits: [396, 850] },
+  { id:  8, name: "hip_bl",       zero: 415, min: 450, max: 600, reversed: false, limits: [183, 772] },
+  { id:  9, name: "shin_bl",      zero: 363, min: 292, max: 584, reversed: false, limits: [191, 660] },
+  { id: 10, name: "leg_block_br", zero: 530, min: 428, max: 610, reversed: false, limits: [178, 638] },
+  { id: 11, name: "hip_br",       zero: 644, min: 455, max: 613, reversed: true, limits: [309, 900] },
+  { id: 12, name: "shin_br",      zero: 613, min: 470, max: 647, reversed: true, limits: [361, 786] },
 ];
 
 // joint_offsets.yaml: axis_rotate по семействам, reversed_axis для leg_block — как в файле.
@@ -142,8 +144,14 @@ export function thetaFromUnits(units, cfg) {
 
 /** 12 моторных units → 12 углов суставов (рад). */
 export function motorUnitsToJointAngles(units) {
-  const theta = new Float64Array(12);
-  for (let i = 0; i < 12; i++) { theta[i] = thetaFromUnits(units[i], MOTORS[i]); }
+  const theta = MOTORS.map((cfg, i) => thetaFromUnits(units[i], cfg));
+  return motorRadiansToJointAngles(theta);
+}
+
+/** ROS MotorCommand positions already include the encoder zero and direction.
+ * Local poses retain the ROS bridge's fallback for an unsolved linkage.
+ * External commands can request NaN instead and reject the whole batch. */
+export function motorRadiansToJointAngles(theta, { strict = false } = {}) {
   const q = new Float64Array(12);
   for (let i = 0; i < 12; i++) {
     const s = REVERSED_AXIS[i] ? -1 : 1;
@@ -153,15 +161,17 @@ export function motorUnitsToJointAngles(units) {
     } else if (family === 1) {
       q[i] = s * theta[i] + AXIS_ROTATE[i];
     } else {
-      const knee = kneeAngleFromMotors(theta[i - 1], theta[i]);
-      if (knee == null) {
-        q[i] = s * theta[i] + AXIS_ROTATE[i]; // как фолбэк в мосте
-      } else {
-        q[i] = s * wrapPi(Math.PI - knee) + AXIS_ROTATE[i];
-      }
+      q[i] = shinJointAngle(i, theta[i - 1], theta[i], strict);
     }
   }
   return q;
+}
+
+export function shinJointAngle(i, hip, shin, strict = false) {
+  const knee = kneeAngleFromMotors(hip, shin);
+  const sign = REVERSED_AXIS[i] ? -1 : 1;
+  if (knee == null) return strict ? NaN : sign * shin + AXIS_ROTATE[i];
+  return sign * wrapPi(Math.PI - knee) + AXIS_ROTATE[i];
 }
 
 /** Нормализованная поза (0..1 на мотор, порядок MJCF) → углы суставов (рад). */

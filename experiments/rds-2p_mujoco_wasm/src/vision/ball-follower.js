@@ -90,6 +90,7 @@ export class BallFollower {
   }
 
   async start() {
+    if (this.sim.externalMotors) return;
     if (!this.remote && this.sim.paused) { this.setStatus("Сначала снимите панду с паузы"); return; }
     const generation = ++this.generation;
     this.starting = true;

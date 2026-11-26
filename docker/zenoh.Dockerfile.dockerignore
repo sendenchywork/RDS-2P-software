@@ -1,0 +1,5 @@
+**
+!ros_packages/src/ftservo_ros/**
+!docker/entrypoint.sh
+!experiments/rds-2p_mujoco_wasm/tools/zenoh/bridge.py
+**/.git

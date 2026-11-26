@@ -1,4 +1,5 @@
 import { Simulator } from "./sim/sim.js";
+import { initZenohControl } from "./ui/zenohControl.js";
 import { Store } from "./rules/store.js";
 import { compileAction } from "./rules/to_program.js";
 import { NluEngine } from "./nlu/nlu.js";
@@ -274,6 +275,8 @@ async function walkChain(first, ctx, actions) {
 }
 
 async function runFlow() {
+  if (app.sim?.externalMotors) return;
+  const epoch = app.sim?.controlEpoch;
   const text = $("phrase-input").value.trim();
   if (!text) { toast("Напиши фразу или скажи голосом 🎤", { kind: "err" }); return; }
   app.lastText = text;
@@ -308,6 +311,7 @@ async function runFlow() {
     }
     const ms = Math.round(performance.now() - t0);
     $("run-time").textContent = `⏱ ${(ms / 1000).toFixed(1)} с`;
+    if (epoch !== app.sim?.controlEpoch) return;
     if (actions.length) {
       await playSteps(actions, "Панда действует");
     } else if ($("hud-status").textContent === "🐼 Панда ждёт команд") {
@@ -331,6 +335,8 @@ async function ensurePolicy() {
 }
 
 async function playSteps(steps, note) {
+  if (app.sim?.externalMotors) return;
+  const epoch = app.sim?.controlEpoch;
   if (steps.some((s) => s.kind === "policy" && !s.stop)) {
     const policy = app.sim?.policy;
     if (policy && !policy.available) {
@@ -346,7 +352,7 @@ async function playSteps(steps, note) {
       return;
     }
   }
-  runProgram(steps, note);
+  if (epoch === app.sim?.controlEpoch) runProgram(steps, note);
 }
 
 function runProgram(steps, note) {
@@ -576,7 +582,7 @@ function updateDriveHint() {
 }
 
 function enableDriving() {
-  if (driving) { return; }
+  if (driving || app.sim?.externalMotors) { return; }
   driving = true;
   $("sim").classList.add("driving");
   updateDriveHint();
@@ -609,7 +615,7 @@ function hintOnce(msg) {
 
 async function applyDriving() {
   const p = app.sim?.player;
-  if (!p) { return; }
+  if (!p || app.sim.externalMotors) { return; }
   app.sim.ballFollower?.stop({ keepPolicy: true });
   // Управление — только когда работает режим «Ходьба» (политика активна).
   if (!p.policyOn) {
@@ -1080,6 +1086,10 @@ async function boot() {
   renderStatus();
   initPolicyPill();
   initDriving();
+  initZenohControl(app.sim, external => {
+    if (external) disableDriving(false);
+    $("hud-status").textContent = external ? "Приводами управляет ROS 2" : "Панда ждёт команд 🐾";
+  });
   app.resetModelCache = resetModelCache;
   $("btn-models-reset")?.addEventListener("click", resetModelCache);
   // Все три модели качаются ПАРАЛЛЕЛЬНО и показывают прогресс:

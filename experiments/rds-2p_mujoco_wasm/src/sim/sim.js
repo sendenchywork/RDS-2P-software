@@ -9,6 +9,7 @@ import {
   loadSceneFromURL,
 } from "./mujocoUtils.js";
 import { PoseManager } from "./poseManager.js";
+import { ExternalMotors } from "./externalMotors.js";
 import { MotionPlayer } from "./motionPlayer.js";
 import { PolicyRunner } from "./policyRunner.js";
 import { DragStateManager } from "./utils/DragStateManager.js";
@@ -32,6 +33,10 @@ export class Simulator {
     this.poseManager = null;
     this.player = null;
     this.paused = false;
+    this.externalMotors = null;
+    this.controlEpoch = 0;
+    this.onExternalState = null;
+    this.nextStateTime = 0;
     this.resolvePose = () => null;
     this.resolvePoseAngles = () => null;
     this.resolveCommand = () => null;
@@ -279,6 +284,8 @@ export class Simulator {
         this.player.relaxLimits(false);
       }
       this.mujoco.mj_forward(this.model, this.data);
+      this.externalMotors?.capture(this.data.ctrl);
+      this.nextStateTime = 0;
     } catch (err) {
       console.error("Сброс не удался:", err);
     }
@@ -287,6 +294,33 @@ export class Simulator {
   setPaused(v) {
     if (v) this.ballFollower?.stop();
     this.paused = v;
+  }
+
+  setExternalControl(enabled) {
+    if (enabled === Boolean(this.externalMotors)) return;
+    if (enabled) {
+      if (!this.player) throw new Error("Дождитесь загрузки сцены");
+      const motors = new ExternalMotors(this.mujoco, this.model);
+      this.ballFollower?.stop();
+      this.drag?.end();
+      // stopPolicy normally schedules a blend to standing. Cancel that blend too.
+      this.player.stopPolicy();
+      this.player.stop();
+      this.player.enableTorque();
+      motors.capture(this.data.ctrl);
+      this.externalMotors = motors;
+      this.nextStateTime = 0;
+    } else {
+      this.externalMotors = null;
+      this.onExternalState = null;
+    }
+    this.controlEpoch++;
+  }
+
+  acceptMotorCommands(message) {
+    if (!this.externalMotors) throw new Error("Выбрано локальное управление");
+    if (this.paused) throw new Error("Симуляция на паузе");
+    this.externalMotors.accept(message);
   }
 
   /* ── облачко диалога (как в игре) ─────────────────── */
@@ -326,7 +360,7 @@ export class Simulator {
 
   /** Исполнить программу (массив шагов). */
   play(steps) {
-    if (!this.paused && steps && steps.length) {
+    if (!this.externalMotors && !this.paused && steps && steps.length) {
       this.ballFollower?.stop();
       this.player.play(steps);
     }
@@ -340,7 +374,7 @@ export class Simulator {
   /** Живая постановка ТОЧНЫХ углов (таблицы робота): без очереди, короткое сглаживание.
    *  Возвращает зажатый target (для обновления слайдеров редактора). */
   setLiveAngles(angles) {
-    if (!this.poseManager || !angles) { return null; }
+    if (this.externalMotors || !this.poseManager || !angles) { return null; }
     this.ballFollower?.stop();
     const noLimit = this.poseManager.anglesOutOfRange(angles);
     const target = this.poseManager.clampToCtrl(angles, { noLimit });
@@ -360,7 +394,7 @@ export class Simulator {
 
   /** Живая постановка позы из слайдеров: короткое сглаживание, без очереди. */
   setLivePose(normArr) {
-    if (!this.poseManager) { return; }
+    if (this.externalMotors || !this.poseManager) { return; }
     this.ballFollower?.stop();
     const target = this.poseManager.normToCtrl(normArr);
     this.player.stop();
@@ -507,7 +541,7 @@ export class Simulator {
 
     const mujoco = this.mujoco;
     const timestep = this.model.opt.timestep;
-    this.ballFollower?.tick(performance.now());
+    if (!this.externalMotors) this.ballFollower?.tick(performance.now());
 
     if (!this.paused) {
       // Если вкладка долго была в фоне — не догоняем всё время разом,
@@ -518,19 +552,24 @@ export class Simulator {
       }
       let guard = 0;
       while (this.simClockMs < timeMS && guard < 500) {
-        this.player.tick(timestep);
+        if (this.externalMotors) this.externalMotors.step(timestep, this.data.ctrl);
+        else this.player.tick(timestep);
 
         // Перетаскивание тела мышью: сброс старых сил, применение новой.
         for (let i = 0; i < this.data.qfrc_applied.length; i++) {
           this.data.qfrc_applied[i] = 0.0;
         }
-        this.applyDragForce();
+        if (!this.externalMotors) this.applyDragForce();
 
         mujoco.mj_step(this.model, this.data);
         this.simClockMs += timestep * 1000.0;
         guard++;
       }
-    } else {
+      if (guard && this.onExternalState && this.externalMotors && this.data.time >= this.nextStateTime) {
+        this.nextStateTime = this.data.time + 0.05;
+        this.onExternalState(this.externalMotors.jointState(this.data));
+      }
+    } else if (!this.externalMotors) {
       this.drag?.update();
       this.applyPausedDrag();
     }

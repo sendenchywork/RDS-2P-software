@@ -1,0 +1,6 @@
+{
+  mode: "peer",
+  listen: { endpoints: ["tcp/0.0.0.0:7447"] },
+  scouting: { multicast: { enabled: false } },
+  plugins: { remote_api: { websocket_port: "0.0.0.0:10000" } }
+}

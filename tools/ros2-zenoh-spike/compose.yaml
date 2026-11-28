@@ -1,0 +1,50 @@
+services:
+  ros:
+    image: rds2p/ros2-zenoh-spike-ros:humble
+    build:
+      context: ../..
+      dockerfile: tools/ros2-zenoh-spike/Dockerfile.ros
+      args:
+        ROS_BASE: ${SPIKE_ROS_BASE:-ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c}
+    environment:
+      ROS_DOMAIN_ID: ${SPIKE_ROS_DOMAIN:-37}
+      ROS_LOCALHOST_ONLY: "1"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///etc/cyclonedds/spike.xml
+    volumes:
+      - ${SPIKE_RESULTS:?Set SPIKE_RESULTS}:/results
+      - ./cyclonedds.xml:/etc/cyclonedds/spike.xml:ro
+
+  remote-api:
+    image: rds2p/ros2-zenoh-spike-remote-api:1.10.2
+    build:
+      context: ../../build/ros2-zenoh-spike-downloads
+      dockerfile: ../../tools/ros2-zenoh-spike/Dockerfile.remote-api
+    command: ["--mode", "peer", "--config", "/etc/zenoh/spike.json5"]
+    ports:
+      - "127.0.0.1:${SPIKE_WS_PORT:-18001}:10000"
+    volumes:
+      - ./remote-api.json5:/etc/zenoh/spike.json5:ro
+
+  ros2dds:
+    image: eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034
+    network_mode: service:ros
+    depends_on:
+      - ros
+      - remote-api
+    environment:
+      ROS_DISTRO: humble
+      ROS_DOMAIN_ID: ${SPIKE_ROS_DOMAIN:-37}
+      ROS_LOCALHOST_ONLY: "1"
+      CYCLONEDDS_URI: file:///etc/cyclonedds/spike.xml
+      RUST_LOG: zenoh_plugin_ros2dds=info,zenoh_bridge_ros2dds=info
+    volumes:
+      - ./cyclonedds.xml:/etc/cyclonedds/spike.xml:ro
+    command:
+      - peer
+      - --connect
+      - tcp/remote-api:7447
+      - --no-multicast-scouting
+      - --namespace
+      - /
+      - --ros-localhost-only

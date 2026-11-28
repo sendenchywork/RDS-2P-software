@@ -1,0 +1,16 @@
+{
+  "rosBase": "ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c",
+  "rosDistro": "humble",
+  "rmw": "rmw_cyclonedds_cpp",
+  "rmwDebVersion": "1.3.6-1jammy.20261105.210505",
+  "cycloneddsDebVersion": "0.10.5-2jammy.20260226.013234",
+  "zenohVersion": "1.10.2",
+  "ros2ddsImage": "eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+  "remoteApiBase": "eclipse/zenoh:1.10.2@sha256:1885c59e7df9f38f73cc3ec0ba5b8efccb566b059a9ae3dd9c3095dcf760b86f",
+  "remoteApiArchive": "https://github.com/eclipse-zenoh/zenoh-ts/releases/download/1.10.2/zenoh-ts-1.10.2-x86_64-unknown-linux-musl-standalone.zip",
+  "remoteApiSha256": "c61b2dee16d7f0d23c8a4e15b7e42996cc47f7103ff386e78e490950bea704e9",
+  "testPlatform": "linux/amd64",
+  "rosmsg": "5.0.5",
+  "rosmsg2Serialization": "3.1.2",
+  "webpack": "5.102.1"
+}

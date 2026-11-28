@@ -1,0 +1,5 @@
+services:
+  ros:
+    volumes:
+      - ${CLIENT_TEST_TOOLS:?Set CLIENT_TEST_TOOLS}:/client-tests:ro
+      - ${CLIENT_SCHEMA_TOOLS:?Set CLIENT_SCHEMA_TOOLS}:/schema-tools:ro

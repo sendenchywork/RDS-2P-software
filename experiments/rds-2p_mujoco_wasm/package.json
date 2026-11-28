@@ -6,14 +6,20 @@
   "type": "module",
   "scripts": {
     "serve": "python3 tools/serve.py",
-    "poses": "python3 tools/yaml_to_json.py"
+    "poses": "python3 tools/yaml_to_json.py",
+    "ros:schemas": "node ../../tools/ros2-schema/run.mjs --output ../../build/ros2-schemas",
+    "ros:schemas:check": "node ../../tools/ros2-schema/run.mjs --output ../../build/ros2-schemas --check"
   },
   "dependencies": {
+    "@eclipse-zenoh/zenoh-ts": "1.10.2",
+    "@foxglove/cdr": "3.5.1",
+    "@foxglove/rosmsg2-serialization": "3.1.2",
     "@huggingface/tokenizers": "^0.2.0",
     "blockly": "^13.4.0",
     "mujoco-js": "0.0.7",
     "onnxruntime-web": "^1.30.0",
     "three": "0.181.2",
+    "typed-duration": "2.0.0",
     "vosk-browser": "^0.0.8"
   }
 }

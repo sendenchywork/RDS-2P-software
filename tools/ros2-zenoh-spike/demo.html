@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ROS 2 ↔ браузер — живая передача</title>
+  <style>
+    :root {color-scheme:light;font:15px/1.5 system-ui,sans-serif;color:#172637;background:#f2f5f8}
+    * {box-sizing:border-box} body {margin:0;padding:24px;max-width:1500px;margin-inline:auto}
+    h1 {font-size:26px;margin:0 0 8px} h2 {font-size:18px;margin:0 0 14px} h3 {font-size:14px;margin:18px 0 6px}
+    p {margin:8px 0} .muted {color:#596a7d} .bar {display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .status {padding:6px 12px;border-radius:30px;background:#e5ebf2;font-weight:650}
+    .ok {background:#ddf4e8;color:#126441} .error {background:#ffe4e4;color:#9b2020}
+    .route {padding:14px 18px;background:#172e46;color:#e9f1f8;border-radius:12px;margin:18px 0}
+    .grid {display:grid;grid-template-columns:1fr 1fr;gap:16px} article {background:white;border:1px solid #dce4ec;border-radius:14px;padding:20px;min-width:0}
+    .value {font-weight:650;font-size:17px;overflow-wrap:anywhere;min-height:52px;padding:12px;background:#f2f7fc;border-radius:8px}
+    pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,Consolas,monospace;background:#f5f7fa;padding:12px;border-radius:8px}
+    .hex {max-height:100px;overflow:auto} .topic {font:12px/1.5 ui-monospace,monospace;color:#4e6177;overflow-wrap:anywhere}
+    .return {margin-top:18px} form {display:flex;gap:10px;margin:12px 0} input {flex:1;min-width:0;padding:12px;border:1px solid #b5c6d6;border-radius:8px;font:inherit}
+    button {padding:11px 16px;border:0;border-radius:8px;background:#1768a8;color:white;font:inherit;font-weight:650;cursor:pointer}
+    button:disabled {opacity:.5;cursor:default} .stop {background:#e4ebf1;color:#273e54;padding:8px 12px;font-size:13px}
+    .result {margin:14px 0 0;font-weight:650} footer {font-size:12px;color:#637387;margin-top:20px}
+    @media(max-width:850px) {.grid {grid-template-columns:1fr}body{padding:16px}h1{font-size:23px}form{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="bar"><div><h1>ROS 2 ↔ браузер</h1><p class="muted">Настоящие ROS-сообщения через штатный ROS2DDS, Zenoh и Remote API</p></div><span id="connection" class="status">Подключение…</span></header>
+  <div class="route">ROS Humble в Docker ↔ ROS2DDS ↔ Zenoh ↔ WebSocket ↔ эта страница</div>
+  <div class="grid">
+    <article>
+      <h2>1. ROS отправляет</h2><p class="topic" id="ros-topic"></p>
+      <div class="value" id="ros-string">Ожидание публикации…</div>
+      <h3>MotorCommands — исходные поля в ROS</h3><pre id="ros-motor">Ожидание…</pre>
+      <h3>CDR-байты в ROS-топике (RAW-подписчик)</h3><pre class="hex" id="ros-hex">Ожидание…</pre><p class="muted" id="dds-padding"></p>
+      <p class="muted">Контрольный журнал ROS-узла; новая публикация каждые 3 секунды.</p>
+    </article>
+    <article>
+      <h2>2. Браузер получает</h2><p class="topic" id="browser-topic"></p>
+      <div class="value" id="browser-string">Ожидание WebSocket-сообщения…</div>
+      <h3>MotorCommands — после чтения CDR в браузере</h3><pre id="browser-motor">Ожидание…</pre>
+      <h3>CDR-байты, полученные через Zenoh</h3><pre class="hex" id="browser-hex">Ожидание…</pre>
+      <p id="bytes-match" class="result">Проверка совпадения байтов…</p>
+    </article>
+  </div>
+  <article class="return">
+    <h2>3. Отправь сообщение из браузера в ROS</h2>
+    <p class="topic" id="return-topic"></p>
+    <form id="send-form"><input id="send-text" aria-label="Сообщение для ROS" value="Браузер → ROS · проверка 0.37" maxlength="1000"><button id="send-button" disabled>Отправить в ROS</button></form>
+    <div class="grid">
+      <div><h3>Браузер отправил String</h3><div class="value" id="browser-sent">Сообщений пока нет</div><h3>Его CDR-байты</h3><pre class="hex" id="sent-hex">—</pre></div>
+      <div><h3>ROS-подписчик получил</h3><div class="value" id="ros-received">Сообщений пока нет</div><h3>ROS отправил подтверждение, браузер прочитал</h3><pre id="ack">Ожидание подтверждения…</pre></div>
+    </div>
+    <p id="return-match" class="result">Нажми «Отправить в ROS», чтобы проверить обратное направление.</p>
+  </article>
+  <footer class="bar"><span>На проводе — CDR. Объекты выше показаны после декодирования. Физика робота здесь не подключена.<br><span id="lifetime"></span></span><button id="stop" class="stop">Остановить стенд</button></footer>
+  <script>window.DEMO_CONFIG = __DEMO_CONFIG__;</script>
+  <script type="module" src="/dist/demo.js"></script>
+</body>
+</html>

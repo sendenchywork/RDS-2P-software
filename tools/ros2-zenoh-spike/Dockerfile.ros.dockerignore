@@ -1,0 +1,13 @@
+**
+!tools/
+!tools/ros2-zenoh-spike/
+!tools/ros2-zenoh-spike/interfaces/
+!tools/ros2-zenoh-spike/interfaces/**
+!tools/ros2-zenoh-spike/ros_probe.py
+!tools/ros2-zenoh-spike/ros-entrypoint.sh
+!ros_packages/
+!ros_packages/src/
+!ros_packages/src/ftservo_ros/
+!ros_packages/src/ftservo_ros/msg/
+!ros_packages/src/ftservo_ros/msg/MotorCommand.msg
+!ros_packages/src/ftservo_ros/msg/MotorCommands.msg

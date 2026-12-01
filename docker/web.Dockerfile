@@ -19,15 +19,16 @@
 # (симулятор и политика работают, «Модель ИИ»/голос будут недоступны).
 
 # ── Стадия 1: скачивание моделей ──────────────────────────────────────────
-FROM python:3.12-slim AS models
+FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c AS models
 ARG DEBIAN_FRONTEND=noninteractive
 ARG WITH_MODELS=1
 ARG LAYA_AUX_REPO=ShiWarai/laya-multilingual-rknn
 ARG LAYA_MODEL_URL=https://huggingface.co/mizchi/laya-multilingual-onnx/resolve/main/model.onnx
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates curl unzip \
-    && rm -rf /var/lib/apt/lists/*
+RUN if [ "$WITH_MODELS" = "1" ]; then \
+      apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip \
+      && rm -rf /var/lib/apt/lists/*; \
+    fi
 
 WORKDIR /dl
 COPY experiments/rds-2p_mujoco_wasm/tools/download_vosk_model.sh tools/download_vosk_model.sh
@@ -46,7 +47,7 @@ RUN set -eux; \
     fi
 
 # ── Стадия 2: рантайм ─────────────────────────────────────────────────────
-FROM python:3.12-slim
+FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
 
 # .pyc не пишем (корень работающего контейнера может быть только для чтения)
 ENV PYTHONDONTWRITEBYTECODE=1 \

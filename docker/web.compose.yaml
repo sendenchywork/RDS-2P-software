@@ -1,0 +1,14 @@
+services:
+  web:
+    image: ${WEB_IMAGE:-rds2p/web:native}
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    environment:
+      NLU_UPSTREAM_URL: ${NLU_UPSTREAM_URL:-}
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - type: bind
+        source: ${BROWSER_CONFIG_FILE:?Run docker/web.mjs or set BROWSER_CONFIG_FILE}
+        target: /app/experiments/rds-2p_mujoco_wasm/assets/ros/browser-config.json
+        read_only: true

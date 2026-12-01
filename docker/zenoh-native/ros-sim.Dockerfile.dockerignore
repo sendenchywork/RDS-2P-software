@@ -1,0 +1,11 @@
+**
+!docker/
+!docker/zenoh-native/
+!docker/zenoh-native/interfaces/**
+!docker/zenoh-native/ros-sim-entrypoint.sh
+!ros_packages/
+!ros_packages/src/
+!ros_packages/src/ftservo_ros/
+!ros_packages/src/ftservo_ros/msg/
+!ros_packages/src/ftservo_ros/msg/MotorCommand.msg
+!ros_packages/src/ftservo_ros/msg/MotorCommands.msg

@@ -1,0 +1,300 @@
+{
+  "runId": "rc88839a5a239435ca3aac0136c9f5050",
+  "started": "2026-11-28T07:56:42.085Z",
+  "versions": {
+    "rosBase": "ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c",
+    "rosDistro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "rmwDebVersion": "1.3.6-1jammy.20261105.210505",
+    "cycloneddsDebVersion": "0.10.5-2jammy.20260226.013234",
+    "zenohVersion": "1.10.2",
+    "ros2ddsImage": "eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+    "remoteApiBase": "eclipse/zenoh:1.10.2@sha256:1885c59e7df9f38f73cc3ec0ba5b8efccb566b059a9ae3dd9c3095dcf760b86f",
+    "remoteApiArchive": "https://github.com/eclipse-zenoh/zenoh-ts/releases/download/1.10.2/zenoh-ts-1.10.2-x86_64-unknown-linux-musl-standalone.zip",
+    "remoteApiSha256": "c61b2dee16d7f0d23c8a4e15b7e42996cc47f7103ff386e78e490950bea704e9",
+    "testPlatform": "linux/amd64",
+    "rosmsg": "5.0.5",
+    "rosmsg2Serialization": "3.1.2",
+    "webpack": "5.102.1"
+  },
+  "tests": [
+    {
+      "id": "NET-01",
+      "status": "PASS",
+      "details": {
+        "received": 100,
+        "empty": "",
+        "unicode": "Сообщение №001 · Панда 🐼"
+      }
+    },
+    {
+      "id": "NET-02",
+      "status": "PASS",
+      "details": {
+        "received": 100
+      }
+    },
+    {
+      "id": "NET-03",
+      "status": "PASS",
+      "details": {
+        "services": [
+          "ros",
+          "ros2dds",
+          "remote-api"
+        ],
+        "legacyAdapterPresent": false
+      }
+    },
+    {
+      "id": "CDR-00",
+      "status": "PASS",
+      "details": {
+        "commands": 2,
+        "bytes": 101,
+        "encapsulation": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "message": {
+          "header": {
+            "stamp": {
+              "sec": 12,
+              "nanosec": 345678901
+            },
+            "frame_id": "spike_камера"
+          },
+          "commands": [
+            {
+              "motor_id": 1,
+              "target_position": 0.37,
+              "target_velocity": 0,
+              "target_acceleration": 0,
+              "ignore_limits": false
+            },
+            {
+              "motor_id": 12,
+              "target_position": -0.125,
+              "target_velocity": 1.5,
+              "target_acceleration": 2.75,
+              "ignore_limits": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "NET-04",
+      "status": "PASS",
+      "details": {
+        "rosPublications": 1,
+        "lateReceived": "Сохранённое значение · /integration/rc88839a5a239435ca3aac0136c9f5050/retained",
+        "cacheQueryValues": [
+          "Сохранённое значение · /integration/rc88839a5a239435ca3aac0136c9f5050/retained"
+        ]
+      }
+    },
+    {
+      "id": "NET-05",
+      "status": "PASS",
+      "details": {
+        "detectionMs": 2545.3575999999994,
+        "droppedBytes": 11,
+        "openProxySockets": 2,
+        "mechanism": "Remote API Session.info deadline",
+        "failure": "Error: Remote api request timeout"
+      }
+    }
+  ],
+  "status": "PASS",
+  "sourceHashes": {
+    "run.mjs": "66beb301ffd449cb276e8ada5213d4ee13c02574a5b22b294518e7d50107d741",
+    "browser.js": "6948f6583698b21f2fdc46e0f3400b4812dba0fa7792b8029786b58e0eb3a1f7",
+    "ros_probe.py": "e025624b7bc717f57cfbd9f8916691bf802e9885632d7e4aa138583980800a1b",
+    "ros-entrypoint.sh": "6f2bdf9608197ae2329e2de3b32cf73ad5a82fb995734df8073f102f4468aee8",
+    "compose.yaml": "0ccaa6d95c63f6a040677c1133a4715ac62f0b90756d78c7f3c946c0c5cf4205",
+    "cyclonedds.xml": "2a43c77f537e243060b92521bcc2c37e804b2bf8085821fcc9d5d6b414be2854",
+    "remote-api.json5": "fc13b55ffb5cc761ea898a02fb538323e93fceb3300d7a7e0e4a75c5b847a88f",
+    "Dockerfile.ros": "ab5ef725b378194f3851ec45646f38d29490ab82e1566e3543ef78f3557198f1",
+    "Dockerfile.remote-api": "59210577c5b4ca69367030b284591d11e30437fa08dc52d68d1c105f7b09d790",
+    "Dockerfile.ros.dockerignore": "2f1151ca48a41dc6bd3bcd1a76cca2f919cf9200695c78dd089d8bc778229d3b",
+    "interfaces/CMakeLists.txt": "a9b0373e42a047e889bb06c02fbe79720aec0b184e225096c6d50eda3463dcea",
+    "interfaces/package.xml": "be609f06a56c00637f0def1223bb3d403c0beda0bbe3b96a2a027805cc4c857e",
+    "package.json": "863543b9c908540f2ffef2681494e9fffe3aef0e3653b2e8c153aa0164de7201",
+    "package-lock.json": "d8a1d7804ba16ce0bbb461022ef2ebf5444db349dd36948c969a4c1963338e66",
+    "versions.json": "1185ff2727c2afc06a5e1bf0763597588744dd5af1f574de7bbc34dd8e003d00",
+    "webpack.config.cjs": "b83111a8e0fe7583f9ae7a1f5ff5f28a3b69eb7c8afcfb08f15dc63fbf7a1554",
+    "demo.html": "ecba66a7bd06446a8ee0f5d3b6f9043d5d65373a4a23a6b8893ef200c80899c5",
+    "demo-browser.js": "f2f92a988e3f615326c39695b963e6f0669d7bf7b70a34238bc2ec4e4f9ba133"
+  },
+  "revision": "c6bab24983425b5c3909c0429d4644dfd5eb5b05",
+  "rosEnvironment": {
+    "ros_distro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "domain": "37"
+  },
+  "schemaBundleSha256": "d8a8c781796748198c311087c0ab0ec84a876831b48ade4d094a25a5f744f59f",
+  "images": [
+    {
+      "ID": "sha256:3c805006eff05aa69d9dc59eb78a7638d446768fc20fdd2e5e00225605f67006",
+      "ContainerName": "rds2p-spike-rc88839a5a23-ros-1",
+      "Repository": "rds2p/ros2-zenoh-spike-ros",
+      "Tag": "humble",
+      "Platform": "linux/amd64",
+      "Size": 1152767036,
+      "Created": "2026-11-28T07:54:35.557890011Z",
+      "LastTagTime": "2026-11-28T07:54:35.834900624Z"
+    },
+    {
+      "ID": "sha256:5f3626e57609024394fc895265c479da4a42ca28a483e679c9030ecc8538b7e5",
+      "ContainerName": "rds2p-spike-rc88839a5a23-remote-api-1",
+      "Repository": "rds2p/ros2-zenoh-spike-remote-api",
+      "Tag": "1.10.2",
+      "Platform": "linux/amd64",
+      "Size": 123946742,
+      "Created": "2026-11-28T06:33:04.071545643Z",
+      "LastTagTime": "2026-11-28T07:06:56.021977377Z"
+    },
+    {
+      "ID": "sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+      "ContainerName": "rds2p-spike-rc88839a5a23-ros2dds-1",
+      "Repository": "eclipse/zenoh-bridge-ros2dds",
+      "Tag": "",
+      "Platform": "linux/amd64",
+      "Size": 55064051,
+      "Created": "2026-10-28T12:20:36.89467693Z",
+      "LastTagTime": "2026-11-28T06:27:34.367644953Z"
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "keys": {
+    "fromRos": "integration/rc88839a5a239435ca3aac0136c9f5050/from_ros",
+    "fromBrowser": "integration/rc88839a5a239435ca3aac0136c9f5050/from_browser",
+    "retained": "integration/rc88839a5a239435ca3aac0136c9f5050/retained"
+  },
+  "state": {
+    "connected": true,
+    "received": {
+      "fromRos": [
+        "",
+        "Сообщение №001 · Панда 🐼",
+        "Сообщение №002 · Панда 🐼",
+        "Сообщение №003 · Панда 🐼",
+        "Сообщение №004 · Панда 🐼",
+        "Сообщение №005 · Панда 🐼",
+        "Сообщение №006 · Панда 🐼",
+        "Сообщение №007 · Панда 🐼",
+        "Сообщение №008 · Панда 🐼",
+        "Сообщение №009 · Панда 🐼",
+        "Сообщение №010 · Панда 🐼",
+        "Сообщение №011 · Панда 🐼",
+        "Сообщение №012 · Панда 🐼",
+        "Сообщение №013 · Панда 🐼",
+        "Сообщение №014 · Панда 🐼",
+        "Сообщение №015 · Панда 🐼",
+        "Сообщение №016 · Панда 🐼",
+        "Сообщение №017 · Панда 🐼",
+        "Сообщение №018 · Панда 🐼",
+        "Сообщение №019 · Панда 🐼",
+        "Сообщение №020 · Панда 🐼",
+        "Сообщение №021 · Панда 🐼",
+        "Сообщение №022 · Панда 🐼",
+        "Сообщение №023 · Панда 🐼",
+        "Сообщение №024 · Панда 🐼",
+        "Сообщение №025 · Панда 🐼",
+        "Сообщение №026 · Панда 🐼",
+        "Сообщение №027 · Панда 🐼",
+        "Сообщение №028 · Панда 🐼",
+        "Сообщение №029 · Панда 🐼",
+        "Сообщение №030 · Панда 🐼",
+        "Сообщение №031 · Панда 🐼",
+        "Сообщение №032 · Панда 🐼",
+        "Сообщение №033 · Панда 🐼",
+        "Сообщение №034 · Панда 🐼",
+        "Сообщение №035 · Панда 🐼",
+        "Сообщение №036 · Панда 🐼",
+        "Сообщение №037 · Панда 🐼",
+        "Сообщение №038 · Панда 🐼",
+        "Сообщение №039 · Панда 🐼",
+        "Сообщение №040 · Панда 🐼",
+        "Сообщение №041 · Панда 🐼",
+        "Сообщение №042 · Панда 🐼",
+        "Сообщение №043 · Панда 🐼",
+        "Сообщение №044 · Панда 🐼",
+        "Сообщение №045 · Панда 🐼",
+        "Сообщение №046 · Панда 🐼",
+        "Сообщение №047 · Панда 🐼",
+        "Сообщение №048 · Панда 🐼",
+        "Сообщение №049 · Панда 🐼",
+        "Сообщение №050 · Панда 🐼",
+        "Сообщение №051 · Панда 🐼",
+        "Сообщение №052 · Панда 🐼",
+        "Сообщение №053 · Панда 🐼",
+        "Сообщение №054 · Панда 🐼",
+        "Сообщение №055 · Панда 🐼",
+        "Сообщение №056 · Панда 🐼",
+        "Сообщение №057 · Панда 🐼",
+        "Сообщение №058 · Панда 🐼",
+        "Сообщение №059 · Панда 🐼",
+        "Сообщение №060 · Панда 🐼",
+        "Сообщение №061 · Панда 🐼",
+        "Сообщение №062 · Панда 🐼",
+        "Сообщение №063 · Панда 🐼",
+        "Сообщение №064 · Панда 🐼",
+        "Сообщение №065 · Панда 🐼",
+        "Сообщение №066 · Панда 🐼",
+        "Сообщение №067 · Панда 🐼",
+        "Сообщение №068 · Панда 🐼",
+        "Сообщение №069 · Панда 🐼",
+        "Сообщение №070 · Панда 🐼",
+        "Сообщение №071 · Панда 🐼",
+        "Сообщение №072 · Панда 🐼",
+        "Сообщение №073 · Панда 🐼",
+        "Сообщение №074 · Панда 🐼",
+        "Сообщение №075 · Панда 🐼",
+        "Сообщение №076 · Панда 🐼",
+        "Сообщение №077 · Панда 🐼",
+        "Сообщение №078 · Панда 🐼",
+        "Сообщение №079 · Панда 🐼",
+        "Сообщение №080 · Панда 🐼",
+        "Сообщение №081 · Панда 🐼",
+        "Сообщение №082 · Панда 🐼",
+        "Сообщение №083 · Панда 🐼",
+        "Сообщение №084 · Панда 🐼",
+        "Сообщение №085 · Панда 🐼",
+        "Сообщение №086 · Панда 🐼",
+        "Сообщение №087 · Панда 🐼",
+        "Сообщение №088 · Панда 🐼",
+        "Сообщение №089 · Панда 🐼",
+        "Сообщение №090 · Панда 🐼",
+        "Сообщение №091 · Панда 🐼",
+        "Сообщение №092 · Панда 🐼",
+        "Сообщение №093 · Панда 🐼",
+        "Сообщение №094 · Панда 🐼",
+        "Сообщение №095 · Панда 🐼",
+        "Сообщение №096 · Панда 🐼",
+        "Сообщение №097 · Панда 🐼",
+        "Сообщение №098 · Панда 🐼",
+        "Сообщение №099 · Панда 🐼"
+      ],
+      "retained": [
+        "Сохранённое значение · /integration/rc88839a5a239435ca3aac0136c9f5050/retained"
+      ]
+    },
+    "errors": [],
+    "linkFailure": {
+      "at": 18230.700000000186,
+      "reason": "Error: Remote api request timeout"
+    },
+    "successfulPings": 30
+  },
+  "finished": "2026-11-28T07:57:18.761Z"
+}

@@ -36,6 +36,9 @@ export class Simulator {
     this.externalMotors = null;
     this.controlEpoch = 0;
     this.onExternalState = null;
+    this.onExternalStep = null;
+    this.onExternalLifecycle = null;
+    this.onExternalCommand = null;
     this.nextStateTime = 0;
     this.resolvePose = () => null;
     this.resolvePoseAngles = () => null;
@@ -286,14 +289,19 @@ export class Simulator {
       this.mujoco.mj_forward(this.model, this.data);
       this.externalMotors?.capture(this.data.ctrl);
       this.nextStateTime = 0;
+      this.onSimulationReset?.();
+      this.onExternalLifecycle?.('reset');
     } catch (err) {
       console.error("Сброс не удался:", err);
     }
   }
 
   setPaused(v) {
+    if (this.paused === v) return;
     if (v) this.ballFollower?.stop();
     this.paused = v;
+    this.onSimulationPause?.();
+    this.onExternalLifecycle?.(v ? 'pause' : 'resume');
   }
 
   setExternalControl(enabled) {
@@ -309,18 +317,38 @@ export class Simulator {
       this.player.enableTorque();
       motors.capture(this.data.ctrl);
       this.externalMotors = motors;
+      this.player.controlAllowed = () => !this.externalMotors;
       this.nextStateTime = 0;
     } else {
       this.externalMotors = null;
       this.onExternalState = null;
     }
     this.controlEpoch++;
+    if (!enabled) this.onExternalLifecycle?.('local');
   }
 
   acceptMotorCommands(message) {
     if (!this.externalMotors) throw new Error("Выбрано локальное управление");
     if (this.paused) throw new Error("Симуляция на паузе");
+    if (this.onExternalCommand) return this.onExternalCommand(message);
     this.externalMotors.accept(message);
+  }
+
+  stepControllers(timestep) {
+    if (this.externalMotors) {
+      if (this.onExternalStep) this.onExternalStep(timestep);
+      else this.externalMotors.step(timestep, this.data.ctrl);
+    } else this.player.tick(timestep);
+  }
+
+  stepPhysics() {
+    if (this.paused) return false;
+    this.stepControllers(this.model.opt.timestep);
+    this.data.qfrc_applied.fill(0);
+    if (!this.externalMotors) this.applyDragForce();
+    this.mujoco.mj_step(this.model, this.data);
+    this.onPhysicsStep?.();
+    return true;
   }
 
   /* ── облачко диалога (как в игре) ─────────────────── */
@@ -552,16 +580,7 @@ export class Simulator {
       }
       let guard = 0;
       while (this.simClockMs < timeMS && guard < 500) {
-        if (this.externalMotors) this.externalMotors.step(timestep, this.data.ctrl);
-        else this.player.tick(timestep);
-
-        // Перетаскивание тела мышью: сброс старых сил, применение новой.
-        for (let i = 0; i < this.data.qfrc_applied.length; i++) {
-          this.data.qfrc_applied[i] = 0.0;
-        }
-        if (!this.externalMotors) this.applyDragForce();
-
-        mujoco.mj_step(this.model, this.data);
+        this.stepPhysics();
         this.simClockMs += timestep * 1000.0;
         guard++;
       }

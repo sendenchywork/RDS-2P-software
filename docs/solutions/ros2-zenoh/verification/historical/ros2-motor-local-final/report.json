@@ -1,0 +1,561 @@
+{
+  "generatedAt": "2026-11-28T17:10:12.841Z",
+  "headless": true,
+  "tests": [
+    {
+      "name": "scene-load",
+      "status": "PASS",
+      "details": {
+        "title": "Панда учится понимать 🐼",
+        "model": true,
+        "player": true,
+        "policy": {
+          "state": "downloading",
+          "progress": 0,
+          "attempt": 1,
+          "retryUntil": 0,
+          "error": null
+        },
+        "isolated": true,
+        "errors": "Цель определяет YOLO по изображению камеры"
+      }
+    },
+    {
+      "name": "model-and-qpos",
+      "status": "PASS",
+      "details": {
+        "nq": 40,
+        "nv": 36,
+        "nu": 12,
+        "allFinite": true,
+        "modelTime": 0.20000000000000015
+      }
+    },
+    {
+      "name": "actual-model-addresses",
+      "status": "PASS",
+      "details": [
+        {
+          "id": 1,
+          "name": "leg_block_fl",
+          "reversedAxis": true,
+          "axisRotate": 0,
+          "motorRange": [
+            -1.7538514039938418,
+            0.9817477246845995
+          ],
+          "act": 0,
+          "lo": -0.959931,
+          "hi": 1.745329,
+          "pos": 7,
+          "vel": 6
+        },
+        {
+          "id": 2,
+          "name": "hip_fl",
+          "reversedAxis": true,
+          "axisRotate": 0.7854,
+          "motorRange": [
+            -1.2118448476575525,
+            1.8867964083782145
+          ],
+          "act": 1,
+          "lo": -1.0472,
+          "hi": 1.0472,
+          "pos": 8,
+          "vel": 7
+        },
+        {
+          "id": 3,
+          "name": "shin_fl",
+          "reversedAxis": true,
+          "axisRotate": 1.5707,
+          "motorRange": [
+            -0.7311975241140506,
+            1.4828481258256971
+          ],
+          "act": 2,
+          "lo": -1.134464,
+          "hi": 0.523599,
+          "pos": 9,
+          "vel": 8
+        },
+        {
+          "id": 4,
+          "name": "leg_block_fr",
+          "reversedAxis": false,
+          "axisRotate": 0,
+          "motorRange": [
+            -1.7589646733932407,
+            0.6596117525224653
+          ],
+          "act": 3,
+          "lo": -1.745329,
+          "hi": 0.959931,
+          "pos": 10,
+          "vel": 9
+        },
+        {
+          "id": 5,
+          "name": "hip_fr",
+          "reversedAxis": true,
+          "axisRotate": 0.7854,
+          "motorRange": [
+            -1.27320408045034,
+            1.6924921712010543
+          ],
+          "act": 4,
+          "lo": -1.047198,
+          "hi": 1.0472,
+          "pos": 11,
+          "vel": 10
+        },
+        {
+          "id": 6,
+          "name": "shin_fr",
+          "reversedAxis": true,
+          "axisRotate": 1.5707,
+          "motorRange": [
+            -1.0124273410809932,
+            0.9766344552852005
+          ],
+          "act": 5,
+          "lo": -1.134464,
+          "hi": 0.523599,
+          "pos": 12,
+          "vel": 11
+        },
+        {
+          "id": 7,
+          "name": "leg_block_bl",
+          "reversedAxis": true,
+          "axisRotate": 0,
+          "motorRange": [
+            -1.8152106367866292,
+            0.5062136705404966
+          ],
+          "act": 6,
+          "lo": -0.959931,
+          "hi": 1.745329,
+          "pos": 13,
+          "vel": 12
+        },
+        {
+          "id": 8,
+          "name": "hip_bl",
+          "reversedAxis": true,
+          "axisRotate": 0.7854,
+          "motorRange": [
+            -1.1862785006605576,
+            1.825437175585427
+          ],
+          "act": 7,
+          "lo": -1.0472,
+          "hi": 1.0472,
+          "pos": 14,
+          "vel": 13
+        },
+        {
+          "id": 9,
+          "name": "shin_bl",
+          "reversedAxis": true,
+          "axisRotate": 1.5707,
+          "motorRange": [
+            -0.8794823366966203,
+            1.5186410116214897
+          ],
+          "act": 8,
+          "lo": -1.134464,
+          "hi": 0.523599,
+          "pos": 15,
+          "vel": 14
+        },
+        {
+          "id": 10,
+          "name": "leg_block_br",
+          "reversedAxis": false,
+          "axisRotate": 0,
+          "motorRange": [
+            -1.7998708285884324,
+            0.5522330951350872
+          ],
+          "act": 9,
+          "lo": -1.745329,
+          "hi": 0.959931,
+          "pos": 16,
+          "vel": 15
+        },
+        {
+          "id": 11,
+          "name": "hip_br",
+          "reversedAxis": true,
+          "axisRotate": 0.7854,
+          "motorRange": [
+            -1.3089969662461327,
+            1.71294524879865
+          ],
+          "act": 10,
+          "lo": -1.0472,
+          "hi": 1.0472,
+          "pos": 17,
+          "vel": 16
+        },
+        {
+          "id": 12,
+          "name": "shin_br",
+          "reversedAxis": true,
+          "axisRotate": 1.5707,
+          "motorRange": [
+            -0.8845956060960193,
+            1.2885438886485368
+          ],
+          "act": 11,
+          "lo": -1.134464,
+          "hi": 0.523599,
+          "pos": 18,
+          "vel": 17
+        }
+      ]
+    },
+    {
+      "name": "local-pose-slider",
+      "status": "PASS",
+      "details": {
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0.46530751534530496,
+          0.004399231935803494,
+          -0.008178145056442876,
+          0.0040906155195192225,
+          -0.0020434875074392123,
+          0.004119955473849357,
+          -0.005113269399398956,
+          -0.0071567569068381465,
+          0.0032010879251411772,
+          -0.0004090615519515444,
+          -0.0032706721632949076,
+          0.0010765700129267142
+        ],
+        "finiteQpos": true,
+        "slider": {
+          "min": "0",
+          "max": "1",
+          "value": "0"
+        }
+      }
+    },
+    {
+      "name": "local-preset-pose",
+      "status": "PASS",
+      "details": {
+        "before": [
+          0.46530751534530496,
+          0.004399231935803494,
+          -0.008178145056442876,
+          0.0040906155195192225,
+          -0.0020434875074392123,
+          0.004119955473849357,
+          -0.005113269399398956,
+          -0.0071567569068381465,
+          0.0032010879251411772,
+          -0.0004090615519515444,
+          -0.0032706721632949076,
+          0.0010765700129267142
+        ],
+        "after": [
+          0.005112999999999979,
+          0.023523,
+          -0.119893,
+          -0.092039,
+          0.084882,
+          0.030397,
+          0.040906,
+          -0.007157,
+          -0.080119,
+          -0.076699,
+          0.05931600000000001,
+          -0.084161
+        ],
+        "finite": true,
+        "finiteQpos": true
+      }
+    },
+    {
+      "name": "local-walking-policy",
+      "status": "PASS",
+      "details": {
+        "start": {
+          "policyOn": true,
+          "t": 0,
+          "ctrl": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "end": {
+          "policyOn": true,
+          "t": 0.16800000000000012,
+          "ctrl": [
+            0.007643331307917833,
+            0.07400412112474442,
+            0.0005341305513866246,
+            0.017584720626473427,
+            0.08185495436191559,
+            0.03805612027645111,
+            -0.016387242823839188,
+            0.06307666748762131,
+            0.10489421337842941,
+            0.015053784474730492,
+            0.06936734169721603,
+            0.03367855027318001
+          ],
+          "finite": true
+        }
+      }
+    }
+  ],
+  "revision": "f9f69673582c003b17fe25c723d64c0b3903e617",
+  "poseStepping": "Original MotionPlayer.tick and actual MuJoCo mj_step, 150 fixed steps per pose; not a frame-rate benchmark",
+  "renderer": "SwiftShader (functional headless audit, not a performance benchmark)",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "excluded": [
+    "speech recognition and LLM weights"
+  ],
+  "motorMapping": [
+    {
+      "id": 1,
+      "name": "leg_block_fl",
+      "reversedAxis": true,
+      "axisRotate": 0,
+      "motorRange": [
+        -1.7538514039938418,
+        0.9817477246845995
+      ],
+      "act": 0,
+      "lo": -0.959931,
+      "hi": 1.745329,
+      "pos": 7,
+      "vel": 6
+    },
+    {
+      "id": 2,
+      "name": "hip_fl",
+      "reversedAxis": true,
+      "axisRotate": 0.7854,
+      "motorRange": [
+        -1.2118448476575525,
+        1.8867964083782145
+      ],
+      "act": 1,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 8,
+      "vel": 7
+    },
+    {
+      "id": 3,
+      "name": "shin_fl",
+      "reversedAxis": true,
+      "axisRotate": 1.5707,
+      "motorRange": [
+        -0.7311975241140506,
+        1.4828481258256971
+      ],
+      "act": 2,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 9,
+      "vel": 8
+    },
+    {
+      "id": 4,
+      "name": "leg_block_fr",
+      "reversedAxis": false,
+      "axisRotate": 0,
+      "motorRange": [
+        -1.7589646733932407,
+        0.6596117525224653
+      ],
+      "act": 3,
+      "lo": -1.745329,
+      "hi": 0.959931,
+      "pos": 10,
+      "vel": 9
+    },
+    {
+      "id": 5,
+      "name": "hip_fr",
+      "reversedAxis": true,
+      "axisRotate": 0.7854,
+      "motorRange": [
+        -1.27320408045034,
+        1.6924921712010543
+      ],
+      "act": 4,
+      "lo": -1.047198,
+      "hi": 1.0472,
+      "pos": 11,
+      "vel": 10
+    },
+    {
+      "id": 6,
+      "name": "shin_fr",
+      "reversedAxis": true,
+      "axisRotate": 1.5707,
+      "motorRange": [
+        -1.0124273410809932,
+        0.9766344552852005
+      ],
+      "act": 5,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 12,
+      "vel": 11
+    },
+    {
+      "id": 7,
+      "name": "leg_block_bl",
+      "reversedAxis": true,
+      "axisRotate": 0,
+      "motorRange": [
+        -1.8152106367866292,
+        0.5062136705404966
+      ],
+      "act": 6,
+      "lo": -0.959931,
+      "hi": 1.745329,
+      "pos": 13,
+      "vel": 12
+    },
+    {
+      "id": 8,
+      "name": "hip_bl",
+      "reversedAxis": true,
+      "axisRotate": 0.7854,
+      "motorRange": [
+        -1.1862785006605576,
+        1.825437175585427
+      ],
+      "act": 7,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 14,
+      "vel": 13
+    },
+    {
+      "id": 9,
+      "name": "shin_bl",
+      "reversedAxis": true,
+      "axisRotate": 1.5707,
+      "motorRange": [
+        -0.8794823366966203,
+        1.5186410116214897
+      ],
+      "act": 8,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 15,
+      "vel": 14
+    },
+    {
+      "id": 10,
+      "name": "leg_block_br",
+      "reversedAxis": false,
+      "axisRotate": 0,
+      "motorRange": [
+        -1.7998708285884324,
+        0.5522330951350872
+      ],
+      "act": 9,
+      "lo": -1.745329,
+      "hi": 0.959931,
+      "pos": 16,
+      "vel": 15
+    },
+    {
+      "id": 11,
+      "name": "hip_br",
+      "reversedAxis": true,
+      "axisRotate": 0.7854,
+      "motorRange": [
+        -1.3089969662461327,
+        1.71294524879865
+      ],
+      "act": 10,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 17,
+      "vel": 16
+    },
+    {
+      "id": 12,
+      "name": "shin_br",
+      "reversedAxis": true,
+      "axisRotate": 1.5707,
+      "motorRange": [
+        -0.8845956060960193,
+        1.2885438886485368
+      ],
+      "act": 11,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 18,
+      "vel": 17
+    }
+  ],
+  "policy": {
+    "available": true,
+    "status": {
+      "state": "ready",
+      "progress": 1,
+      "attempt": 1,
+      "retryUntil": 0,
+      "error": null
+    }
+  },
+  "status": "PASS",
+  "logs": {
+    "server": "мастер-класс Панды: http://127.0.0.1:63869/\r\nnlu-прокси выключен (браузер использует Laya локально или keywords)\r\nCOOP/COEP включены (потоки WASM), Ctrl+C — остановка\r\n127.0.0.1 \"GET / HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/ui/theme.css HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/vision.css HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /variant.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/blockly.min.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/msg/ru.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/main.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/bootstrap.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/ui/zenohControl.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/sim.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/rules/store.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/rules/to_program.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/nlu/nlu.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/nlu/laya_browser.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/speech/recognizer.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/speech/vosk_stt.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/robot/motions.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/poseManager.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/blue-ball.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/blocks/workspace.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/ui/panels.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/ui/panelTabs.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/rules/to_laya.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/vision.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/three/examples/jsm/controls/OrbitControls.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/mujoco-js/dist/mujoco_wasm.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/three/build/three.module.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/mujocoUtils.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/externalMotors.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/utils/DragStateManager.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/motionPlayer.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/policyRunner.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/ball-follower.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/motorAngles.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/rules/catalog.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/speech/vosk_bundle.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/blocks/templates.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/robot-camera.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/mirrorPose.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/modelDownload.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/three/build/three.core.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/vision/ros-ball-follow.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/pose_angles.json HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/poses.json HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/rules/panda_rules.json HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/base.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/rds-2p_feetonly.mjcf HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/rds2p_feetonly_scene.xml HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/hip_bl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/hip_fl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/hip_br.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/hip_fr.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/leg_block_bl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/leg_block_br.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/leg_block_fl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/leg_block_fr.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/panda_visual.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/shin_bl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/shin_br.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/shin_fl.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/shin_fr.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_06.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_07.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_08.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_09.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_10.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_11.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_12.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_13.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_14.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_16.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_15.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_17.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_18.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_20.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_19.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_21.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_22.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_23.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_26.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_25.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_24.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_27.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_29.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_28.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_30.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/base/base_31.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_07.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_06.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_08.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_10.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_11.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/hip/hip_09.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_07.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_09.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_08.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_06.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_10.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_11.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_15.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_12.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_13.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/shin/shin_collision_14.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fl_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/fr_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_01.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_00.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/bl_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_05.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_04.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_02.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /assets/scenes/meshes/collision/leg_block/br_03.obj HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/media/sprites.svg HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/media/delete.mp3 HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/media/click.mp3 HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/media/drop.mp3 HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/blockly/media/disconnect.mp3 HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/vosk-browser/dist/vosk.js?v=0.0.8 HTTP/1.1\" 200 -\r\n127.0.0.1 code 404, message Not found: /assets/ros/browser-config.json\r\n127.0.0.1 \"GET /assets/ros/browser-config.json HTTP/1.1\" 404 -\r\n127.0.0.1 \"GET /models/policy/rds2p_policy.onnx HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /api/laya/status HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /src/sim/policyWorker.js HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/onnxruntime-web/dist/ort.wasm.min.mjs HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs HTTP/1.1\" 200 -\r\n127.0.0.1 \"GET /node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm HTTP/1.1\" 200 -\r\n",
+    "browser": "\r\nDevTools listening on ws://127.0.0.1:63870/devtools/browser/5cd13f5e-f210-4c14-9b8c-75c4b9a9eee1\r\n",
+    "exceptions": [],
+    "failedRequests": [
+      {
+        "requestId": "1244.176",
+        "timestamp": 7342.186767,
+        "type": "Fetch",
+        "errorText": "",
+        "canceled": false,
+        "blockedReason": "inspector"
+      }
+    ]
+  }
+}

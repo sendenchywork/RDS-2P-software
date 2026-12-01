@@ -1,6 +1,6 @@
-# Stage 3 client acceptance
+# Native ROS browser acceptance
 
-Checks `API-01`–`API-06`, `EXT-01`, `EXT-02` from the [specification](../../docs/ros2-zenoh-refactoring-spec.md). Uses the production [ROS browser client](../../experiments/rds-2p_mujoco_wasm/src/ros/README.md).
+The default `client` suite checks `API-01`–`API-06`, `EXT-01`, `EXT-02` from the [specification](../../docs/ros2-zenoh-refactoring-spec.md), using the production [ROS browser client](../../experiments/rds-2p_mujoco_wasm/src/ros/README.md). This README also documents `qos`, `motors`, `feedback` and `faults`, followed by the repository-wide sequential wrapper. The initial integration and cleanup descriptions below refer specifically to the default client suite.
 
 ## Run
 
@@ -44,3 +44,67 @@ Server container IDs, image IDs, start times and restart counts are compared bef
 Artifacts: ignored `build/ros2-client-tests/<RUN_ID>/` with `report.json`, `diagnostics.json`, baseline/extended generated schemas/manifests, real ROS received messages, browser version, source hashes, image/container identities, fault timings and screenshot. The report includes the nine lifecycle test results and all eight required integration gates.
 
 Cleanup closes the production client and Chrome, stops the local test proxy/server, and removes only the runner's isolated Compose project. User images/volumes are retained. The report's final snapshot must have `CLOSED`, zero handles and zero concurrent attempts. The main simulation, motor physics, motor interface definitions and production deployment files are unchanged. Full QoS/history acceptance follows in stage 4; motor and telemetry integration follow in stages 5 and 6.
+
+## Stage 4 QoS and dynamic topics
+
+```text
+node tools/ros2-client-tests/run.mjs --suite qos --chrome "<chromium-executable>"
+```
+
+This suite uses the deployable [native profile](../../docker/zenoh-native/README.md), with only a ROS image/volume override for test interfaces. It generates browser configuration through the same launch CLI, uses DDS domain 58, and runs the production client/codecs/Worker. `--no-build` reuses previously built test images and the native Remote API image; normal mode prepares both.
+
+Gates: `TOP-01`–`TOP-04`, `QOS-01`–`QOS-04`. New/recreated native publishers, a late native subscriber and raw UInt64 without a browser schema are verified without server restarts. Twenty messages per direction are sent for each of String/reliable, MotorCommands/control, JointState/telemetry and CompressedImage/image. Graph evidence includes all offered/requested DDS endpoint policies. JointState/image samples are transport fixtures; simulation measurements and real JPEG generation are accepted in stage 6.
+
+The suite publishes a transient_local String once before the browser subscribes, then verifies reception before and after an intentional Remote API stop/start. It also verifies that an old volatile MotorCommands is not replayed in either case, while a new command is delivered. Retained data may arrive from DDS durability and the cache query; callback uniqueness across those sources is not guaranteed.
+
+The negative test uses BEST_EFFORT ROS publisher / RELIABLE ROS subscriber. The raw browser observer proves the publication exists, the incompatible native reader receives none, and Humble's compatibility checker reports the reliability reason. The publisher is then explicitly recreated as RELIABLE: compatibility becomes OK and delivery is observed. Test profiles use explicit AUTOMATIC liveliness, avoiding an inconclusive system_default warning.
+
+The file-controlled ROS daemon is test-only and introduces no runtime network service. Commands use atomic replacement with bounded retries for temporary Windows bind-mount file locks. Artifacts go to ignored `build/ros2-qos-tests/<RUN_ID>/`, including resolved Compose config, generated browser config, native graph/QoS, messages, source hashes and cleanup state. The earlier client suite remains available with `--suite client` (default).
+
+## Stage 5 motor physics
+
+Use `--suite motors` for PHY-01–PHY-08 and BASE-01. It starts the real application via its Python static server, builds its production native bundle using installed-interface preflight, and publishes unchanged MotorCommands from actual ROS. Native UI/buttons, motor registry, pending state, ramps and mj_step are exercised. It compares all 12 moving drives, coupled partial groups and reordered batches against frozen pre-integration MuJoCo fixtures. Invalid/unsupported groups, local source isolation, pause/reset, blackhole/rearm and UI connection cancellation are included. The daemon's motor-message operation is test-only; it does not convert production transport traffic.
+
+The reference source/data, tolerances and preparation commands are documented in [motor-tests](../../experiments/rds-2p_mujoco_wasm/tools/motor-tests/README.md). Artifacts are stored under ignored `build/ros2-motor-tests/<RUN_ID>/`. Per-run source hashes cover simulation/controller/UI, frozen references and the installed dependency lock. Existing browser configuration is restored during cleanup. Live camera and telemetry acceptance follow in stage 6.
+
+## Feedback, camera, namespace and local fault acceptance
+
+Run these commands in a host terminal from the repository root. Docker uses Linux containers; ROS runs inside the test container. Install the locked dependencies listed above first.
+
+```text
+node tools/ros2-client-tests/run.mjs --suite feedback --chrome "<chromium-executable>"
+node tools/ros2-client-tests/run.mjs --suite faults --chrome "<chromium-executable>"
+```
+
+Add `--no-build` only when the required test images have already been built from the current inputs. Both commands still generate installed-interface schemas and bundle the current application. Run suites sequentially: the native integration suites use DDS domain 58 and temporarily write the application's ignored browser configuration.
+
+`feedback` checks `FB-01`–`FB-04`, `CAM-01`–`CAM-02`, `NS-01` and `E2E-01`. It compares ROS JointState with qpos/qvel captured for the same publication, checks model time, pause/reset and scheduling, decodes actual camera JPEGs on the ROS host, constrains the network and suspends the ROS consumer, and opens two real application pages with distinct namespaces. Pillow is a test-only pinned wheel with SHA verification; the helper extracts it with Python's standard library, without pip or a production-image dependency.
+
+`faults` checks `REC-01`–`REC-05`, local `E2E-01` and the local portions of `LOAD-01`/`LOAD-02`. It uses actual transport-service restarts, a 30-second packet blackhole, repeated reconnects and application reopen/local transitions. The load scenarios run for 300 seconds with camera disabled and 60 seconds with camera enabled, including the specified warmup. Raw ROS timing data, counters and percentiles are retained. The load browser is visible and active; leave it in the foreground throughout measurement.
+
+Raw machine-readable evidence goes to ignored `build/ros2-feedback-tests/<RUN_ID>/` and `build/ros2-fault-tests/<RUN_ID>/`: `report.json`, `diagnostics.json`, ROS data, JPEGs and available scenario-specific evidence. Functional checks are executed through these runners; their per-run JSON is authoritative. This instruction is not a completion report.
+
+**LAN acceptance is deferred by the user's instruction.** A local PASS does not replace `LAN-01`, the applicable `LAN-02`, or the LAN portions of both load tests. Two containers or two pages on one computer do not represent two physical computers. Complete acceptance remains pending those checks; LAN-02 is N/A only for the documented topology with ROS and ROS2DDS on the same host.
+
+## Sequential local acceptance entry point
+
+To reproduce only the camera load scenario with its full 60-second duration and unchanged thresholds:
+
+```text
+node tools/ros2-client-tests/run.mjs --suite faults --camera-only --chrome "<chromium-executable>" --no-build
+```
+
+This diagnostic selection reports only `LOAD-02`; it does not replace the complete fault/load suite. Browser stderr, recent CDP evaluations and the latest load sample are retained for failures. The visible benchmark requests a temporary [screen wake lock](https://developer.chrome.com/docs/capabilities/web-apis/wake-lock) and releases it afterwards; OS power settings are not changed.
+
+The repository-level [acceptance wrapper](../ros2-acceptance.mjs) runs the existing suites sequentially and saves a separate JSON summary. It creates a unique baseline output directory and preserves the frozen reference fixtures.
+
+```text
+node tools/ros2-acceptance.mjs --chrome "<chromium-executable>"
+node tools/ros2-acceptance.mjs --suites schema,client,qos,motors,feedback,faults,delivery,baseline --chrome "<chromium-executable>" --no-build
+node tools/ros2-acceptance.mjs --suites feedback,baseline --chrome "<chromium-executable>" --no-build
+node tools/ros2-acceptance.mjs --help
+```
+
+The default selection is all eight suites. `--no-build` applies to schema and ROS-client suites; `delivery` deliberately verifies a clean build and does not support skipping it. The baseline suite has no Docker-build flag. Delivery uses [the delivery runner](../delivery-tests/run.mjs); schemas use [the independent schema runner](../ros2-schema/tests/run.mjs).
+
+Summary and command logs are saved under ignored `build/ros2-acceptance/<RUN_ID>/`. `localStatus` describes only the selected local suites. A zero exit code means all selected local suites passed; the summary's full acceptance status remains `BLOCKED` while the deferred LAN checks have not been performed. Child reports are linked by their actual paths, including failures. No stage Markdown report is generated.

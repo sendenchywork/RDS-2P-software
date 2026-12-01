@@ -1,20 +1,4 @@
-name: rds2p-sim
-services:
-  zenoh:
-    image: rds2p/sim-bridge:humble
-    command:
-      - zenoh-bridge-remote-api
-      - --listen
-      - tcp/0.0.0.0:7447
-      - --ws-port
-      - 0.0.0.0:10000
-      - --no-multicast-scouting
-    ports:
-      - "${ZENOH_BIND:-0.0.0.0}:${ZENOH_WS_PORT:-10000}:10000"
-
-  bridge:
-    image: rds2p/sim-bridge:humble
-    depends_on:
-      - zenoh
-    restart: on-failure
-    command: ["python3", "/opt/rds2p/bridge.py", "--endpoint", "tcp/zenoh:7447"]
+# Compatibility path. The active transport is the stock ROS2DDS + Remote API.
+# Build/start with: node docker/web.mjs setup
+include:
+  - zenoh-native.compose.yaml

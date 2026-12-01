@@ -71,6 +71,8 @@ export class VisionPipeline {
     this.disposed = false;
 
     this.captureTimer = null;
+    this.captureUsers = new Set();
+    this.pauseRequested = false;
 
     this.backendRequested = this.getRequestedBackend();
     this.backend = "initializing";
@@ -316,16 +318,18 @@ export class VisionPipeline {
   }
 
   scheduleCapture() {
-    if (!this.running || this.disposed || this.paused) return;
+    if (!this.running || this.disposed || this.paused || this.captureTimer) return;
 
     this.captureTimer = setTimeout(() => {
       this.captureTimer = null;
       void this.captureFrame();
-    }, FRAME_INTERVAL);
+    }, Math.max(0, Math.ceil(FRAME_INTERVAL - (performance.now() - this.lastCaptureTime))));
   }
 
   /** Ставит захват кадров на паузу (вкладка ЗРения скрыта). */
   pause() {
+    this.pauseRequested = true;
+    if (this.captureUsers.size) return;
     if (!this.sim.ballFollower?.remote && (this.sim.ballFollower?.active || this.sim.ballFollower?.starting)) return;
     if (!this.running || this.disposed || this.paused) return;
     this.paused = true;
@@ -337,9 +341,26 @@ export class VisionPipeline {
 
   /** Возобновляет захват кадров (вкладка ЗРения снова видна). */
   resume() {
+    this.pauseRequested = false;
     if (!this.running || this.disposed || !this.paused) return;
     this.paused = false;
     this.scheduleCapture();
+  }
+
+  // Capture may have independent consumers even when the vision tab is hidden.
+  // A consumer releases its request without overriding the local view's intent.
+  acquireCapture() {
+    if (!this.running || this.disposed) throw new Error("Камера не запущена");
+    const token = {};
+    this.captureUsers.add(token);
+    if (this.paused) { this.paused = false; this.scheduleCapture(); }
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      this.captureUsers.delete(token);
+      if (!this.captureUsers.size && this.pauseRequested) this.pause();
+    };
   }
 
   waitUntilReady() {
@@ -362,6 +383,7 @@ export class VisionPipeline {
     if (!this.running || this.disposed || this.paused) return;
 
     const started = performance.now();
+    this.lastCaptureTime = started;
 
     try {
       const renderer = this.sim.renderer;
@@ -599,6 +621,7 @@ export class VisionPipeline {
     if (this.disposed) return;
 
     this.disposed = true;
+    this.captureUsers.clear();
     for (const waiter of this.readyWaiters) waiter.reject(new Error("Камера закрыта"));
     this.readyWaiters.clear();
     this.running = false;

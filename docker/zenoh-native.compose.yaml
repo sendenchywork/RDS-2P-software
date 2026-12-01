@@ -1,0 +1,34 @@
+services:
+  ros:
+    image: ${ROS_RUNTIME_IMAGE:-rds2p/ros-runtime:humble}
+    command: ["sleep", "infinity"]
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-37}
+      ROS_LOCALHOST_ONLY: "1"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///etc/cyclonedds/native.xml
+    volumes:
+      - ./zenoh-native/cyclonedds.xml:/etc/cyclonedds/native.xml:ro
+
+  remote-api:
+    image: ${NATIVE_REMOTE_IMAGE:-rds2p/zenoh-remote-api:1.10.2}
+    command: ["--config", "/etc/zenoh/native.json5"]
+    ports:
+      - "${ZENOH_BIND:-127.0.0.1}:${ZENOH_WS_PORT:-10000}:10000"
+    volumes:
+      - ./zenoh-native/remote-api.json5:/etc/zenoh/native.json5:ro
+
+  ros2dds:
+    image: eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034
+    network_mode: service:ros
+    depends_on: [ros, remote-api]
+    environment:
+      ROS_DISTRO: humble
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-37}
+      ROS_LOCALHOST_ONLY: "1"
+      CYCLONEDDS_URI: file:///etc/cyclonedds/native.xml
+      RUST_LOG: zenoh_plugin_ros2dds=info,zenoh_bridge_ros2dds=info
+    volumes:
+      - ./zenoh-native/cyclonedds.xml:/etc/cyclonedds/native.xml:ro
+      - ./zenoh-native/ros2dds.json5:/etc/zenoh/native.json5:ro
+    command: ["--config", "/etc/zenoh/native.json5"]

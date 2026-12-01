@@ -109,6 +109,11 @@ export class ExternalMotors {
   }
 
   accept(message) {
+    this.applyPrepared(this.prepare(message));
+  }
+
+  // Validate against the latest accepted goals without advancing or changing the ramp.
+  prepare(message, state = this) {
     fields(message, ["header", "commands"], "MotorCommands");
     if (message.header !== undefined) validateHeader(message.header);
     const batch = message.commands;
@@ -116,7 +121,7 @@ export class ExternalMotors {
       throw new Error("Ожидается массив commands из 1–12 элементов");
     }
 
-    const theta = this.theta.slice();
+    const theta = state.theta.slice();
     const seen = new Set();
     const affected = new Set();
     for (const command of batch) {
@@ -141,7 +146,7 @@ export class ExternalMotors {
     }
 
     const q = motorRadiansToJointAngles(theta, { strict: true });
-    const nextCtrl = this.ctrl.slice();
+    const nextCtrl = state.ctrl.slice();
     for (const i of affected) {
       const { act, lo, hi } = this.bindings[i];
       if (!Number.isFinite(theta[i])) {
@@ -153,8 +158,12 @@ export class ExternalMotors {
       }
       nextCtrl[act] = Math.min(hi, Math.max(lo, q[i]));
     }
-    this.theta = theta;
-    this.ctrl = nextCtrl;
+    return { theta, ctrl: nextCtrl };
+  }
+
+  applyPrepared(prepared) {
+    this.theta = prepared.theta;
+    this.ctrl = prepared.ctrl;
   }
 
   jointState(data) {

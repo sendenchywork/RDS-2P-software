@@ -1,0 +1,10 @@
+{
+  "revision": "f9f6967",
+  "generatedBeforeMotorIntegration": true,
+  "files": {
+    "baseline/externalMotors.js": "3c7b0bcaf6aa20c7a997ab71f6be953ed7f8b3b392d676d192219485532b153d",
+    "baseline/motorAngles.js": "d1f1894aef1e51a7e6f0f86b09081eb0a74f7f5a4a6229bc1537197db5eec69c",
+    "fixtures.json": "05828d49d905b077a168448efd8d1f180d328cdf91029792568d69d90e046484"
+  },
+  "hashNormalization": "UTF-8 text with LF line endings"
+}

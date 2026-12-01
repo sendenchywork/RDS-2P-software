@@ -1,0 +1,157 @@
+{
+  "preparedOn": "2026-12-01",
+  "testedOn": "2026-11-29",
+  "localStatus": "PASS",
+  "finalAcceptance": "BLOCKED",
+  "reason": "LAN-01 and the LAN parts of LOAD-01/LOAD-02 were deferred by the user.",
+  "sourceRevision": "f9f69673582c003b17fe25c723d64c0b3903e617",
+  "sourceBranch": "neuro_solution",
+  "runtimeInputsVerified": 89,
+  "suites": [
+    {
+      "name": "schema",
+      "status": "PASS",
+      "assertions": 11,
+      "report": "schema.json",
+      "originalRun": "ros2-schema-tests/r25d234837d26457aaee58fbb156b0544/report.json",
+      "sha256": "36899be2272ec8ad4afffecb49d0c1c4d4fd68af43ad1c3092d2dcf31f562e51",
+      "unusedTestChanges": []
+    },
+    {
+      "name": "client",
+      "status": "PASS",
+      "assertions": 8,
+      "report": "client.json",
+      "originalRun": "ros2-client-tests/r5e41bcdb065648dab5d89ae3d6d6b7bc/report.json",
+      "sha256": "4dca629e42d1aa9fd7632fdcac5c85eecbde13ef8b477fb0f9e7623c37dc6003",
+      "unusedTestChanges": [
+        "tools/ros2-client-tests/fault-load-suite.mjs"
+      ]
+    },
+    {
+      "name": "qos",
+      "status": "PASS",
+      "assertions": 8,
+      "report": "qos.json",
+      "originalRun": "ros2-qos-tests/ree572d666cc54a3d9109a756ec335f5f/report.json",
+      "sha256": "d9c2b811d4698a15620d704eb9272ce278dc3a4eb44f8fd1ff69e01b7df66935",
+      "unusedTestChanges": [
+        "tools/ros2-client-tests/fault-load-suite.mjs"
+      ]
+    },
+    {
+      "name": "motors",
+      "status": "PASS",
+      "assertions": 9,
+      "report": "motors.json",
+      "originalRun": "ros2-motor-tests/r2d1f2e224b2d474195d167f0312eaa07/report.json",
+      "sha256": "b9ee9bce8cb38301ff609a91f9df64a3352612ac8792dba4d7706d2539ad2ccf",
+      "unusedTestChanges": [
+        "tools/ros2-client-tests/fault-load-suite.mjs"
+      ]
+    },
+    {
+      "name": "feedback",
+      "status": "PASS",
+      "assertions": 8,
+      "report": "feedback.json",
+      "originalRun": "ros2-feedback-tests/re17f5f458b454e1cb0467432c71ee3d4/report.json",
+      "sha256": "1412f8a73a85505472426a2fcfabbafb2d0ab0834824d4f3221bd64bf727b62a",
+      "unusedTestChanges": [
+        "tools/ros2-client-tests/fault-load-suite.mjs"
+      ]
+    },
+    {
+      "name": "faults",
+      "status": "PASS",
+      "assertions": 8,
+      "report": "faults.json",
+      "originalRun": "ros2-fault-tests/r82b7c14720374155a3988ca6e8e77c11/report.json",
+      "sha256": "765e4eb51267723471139752509cdb6b6b09ed7b3660d0083e7245bb283478aa",
+      "unusedTestChanges": []
+    },
+    {
+      "name": "delivery",
+      "status": "PASS",
+      "assertions": 4,
+      "report": "delivery.json",
+      "originalRun": "delivery-tests/rc3df9039729447d29a5b4d61e4578eb3/report.json",
+      "sha256": "c1e726ae844fd2ee333697eeb2cbe25dafeef4326867e81f83cfb31a2ee07085",
+      "unusedTestChanges": []
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "assertions": 6,
+      "report": "baseline.json",
+      "originalRun": "ros2-acceptance/re09ac53d617b484187a54e258ca6c9f4/baseline/report.json",
+      "sha256": "4202bed8aff010e1a1aff0637b5039dc30194fafc2ccec1e8f03f2e00dad25b0",
+      "unusedTestChanges": []
+    }
+  ],
+  "assertionsPassed": 62,
+  "load": [
+    {
+      "id": "LOAD-01",
+      "status": "PASS",
+      "motorHz": 49.99986465553875,
+      "jointHz": 19.99655172413793,
+      "cameraHz": 0,
+      "p95Ms": 52.86725399992065,
+      "p99Ms": 59.11884899978759,
+      "modelRatio": 0.9999344929185722,
+      "gravity": [
+        0,
+        0,
+        -9.81
+      ]
+    },
+    {
+      "id": "LOAD-02",
+      "status": "PASS",
+      "motorHz": 50.027038804359925,
+      "jointHz": 20,
+      "cameraHz": 1.88,
+      "p95Ms": 64.70876000003045,
+      "p99Ms": 72.87858800009417,
+      "modelRatio": 0.9999268009140535,
+      "gravity": [
+        0,
+        0,
+        -9.81
+      ]
+    }
+  ],
+  "image": {
+    "tag": "rds2p/web:delivery-review",
+    "id": "sha256:f3e579790a4fa95d2c3f54898a0d333ff093ea4db6d3589ca53c6e8f711c6ea7",
+    "withModels": 0,
+    "verifiedFileHashes": {
+      "src/ui/zenohControl.js": "58b76ad41f44bb59b77de5c12907e8cdf6e6cfa762bcdd31cc6a0e5f5e26bfb5",
+      "src/sim/rosFeedback.js": "94d33aa15ce95c3abcfae5df41ecfb102d8bf34370df7fde66e4f1a6675796ef",
+      "src/vision/vision.js": "8fbd99b3de5bcbd33b8ec3ff884e33a855496f36e0e642abbf16e06a5def8974"
+    }
+  },
+  "closedClient": {
+    "state": "CLOSED",
+    "namespace": "/integration/r82b7c14720374155a3988ca6e8e77c11/nested/sim",
+    "generation": 1,
+    "lastError": null,
+    "activeSubscriptions": 0,
+    "activePublishers": 0,
+    "registered": 0,
+    "metrics": {
+      "sessionsOpened": 1,
+      "sessionsClosed": 1,
+      "connectAttempts": 1,
+      "concurrentAttempts": 0,
+      "maxConcurrentAttempts": 1,
+      "registrationAttempts": 11,
+      "staleEvents": 0,
+      "listenerErrors": 0,
+      "probeBusy": 0
+    },
+    "handles": []
+  },
+  "interpretation": "Only successful per-suite runs are selected. Original failed attempts remain in the external evidence archive; no failed report was overwritten."
+}

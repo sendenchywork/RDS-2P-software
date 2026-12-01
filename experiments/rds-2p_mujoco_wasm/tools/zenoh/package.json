@@ -1,6 +1,6 @@
 {
   "private": true,
-  "scripts": { "build": "webpack --config webpack.config.cjs" },
+  "scripts": { "build": "webpack --config native.webpack.cjs", "build:native": "webpack --config native.webpack.cjs", "build:legacy": "webpack --config webpack.config.cjs" },
   "dependencies": { "@eclipse-zenoh/zenoh-ts": "1.10.0" },
   "devDependencies": { "webpack": "5.102.1", "webpack-cli": "6.0.1" }
 }

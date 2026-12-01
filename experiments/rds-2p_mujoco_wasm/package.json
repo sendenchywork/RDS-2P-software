@@ -10,6 +10,10 @@
     "ros:schemas": "node ../../tools/ros2-schema/run.mjs --output ../../build/ros2-schemas",
     "ros:schemas:check": "node ../../tools/ros2-schema/run.mjs --output ../../build/ros2-schemas --check"
   },
+  "devDependencies": {
+    "webpack": "5.102.1",
+    "webpack-cli": "6.0.1"
+  },
   "dependencies": {
     "@eclipse-zenoh/zenoh-ts": "1.10.2",
     "@foxglove/cdr": "3.5.1",

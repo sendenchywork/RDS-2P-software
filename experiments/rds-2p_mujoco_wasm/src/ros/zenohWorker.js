@@ -25,7 +25,7 @@ function pump(record) {
   self.postMessage({ event: 'sample', resource: record.id, ...sample, stats: stats(record) }, [sample.bytes.buffer]);
 }
 function enqueue(record, sample, source = 'live') {
-  if (record.closed || sample.kind() !== SampleKind.PUT) return;
+  if (record.closed || (record.kind !== 'liveliness' && sample.kind() !== SampleKind.PUT)) return;
   record.received++;
   const payload = sample.payload().toBytes();
   if (payload.byteLength > record.options.maxPayloadBytes) {
@@ -38,7 +38,7 @@ function enqueue(record, sample, source = 'live') {
   }
   // Transfer a private copy: neither SDK storage nor another consumer loses its buffer.
   record.queue.push({ bytes: payload.slice(), metadata: { key: sample.keyexpr().toString(),
-    encoding: sample.encoding().toString(), kind: 'put', source, receivedAt: Date.now(),
+    encoding: sample.encoding().toString(), kind: sample.kind() === SampleKind.PUT ? 'put' : 'delete', source, receivedAt: Date.now(),
     timestamp: sample.timestamp()?.toString() ?? null } });
   record.peakPending = Math.max(record.peakPending, record.queue.length);
   pump(record);
@@ -63,12 +63,14 @@ async function execute(operation, args) {
   if (operation === 'diagnostics') return { sdkSessions: 1, resources: resources.size,
     subscriptions: [...resources.values()].filter(record => record.kind === 'subscribe').map(record => ({ key: record.key,
       ...stats(record), inFlight: record.inFlight, capacity: record.options.capacity, peakPending: record.peakPending })) };
-  if (operation === 'subscribe' || operation === 'publisher') {
+  if (operation === 'subscribe' || operation === 'publisher' || operation === 'liveliness') {
     if (resources.has(args.id)) failure('DUPLICATE_RESOURCE', 'Duplicate resource identifier');
     const record = { id: args.id, kind: operation, key: args.key, options: args.options, queue: [], inFlight: false,
       closed: false, reported: false, received: 0, coalesced: 0, overflows: 0, peakPending: 0 };
     resources.set(record.id, record);
-    record.declaration = operation === 'subscribe'
+    record.declaration = operation === 'liveliness'
+      ? session.liveliness().declareSubscriber(args.key, { history: args.options.history !== false, handler: sample => enqueue(record, sample) })
+      : operation === 'subscribe'
       ? session.declareSubscriber(args.key, { handler: sample => enqueue(record, sample) })
       : session.declarePublisher(args.key, qos(args.options));
     try { record.handle = await record.declaration; }
@@ -84,7 +86,14 @@ async function execute(operation, args) {
   }
   const record = resources.get(args.id);
   if (!record || record.closed) failure('HANDLE_CLOSED', 'SDK resource is closed');
-  if (operation === 'put') return record.handle.put(args.bytes);
+  if (operation === 'put') {
+    await record.handle.put(args.bytes);
+    // A latest-profile publication stays in flight until the ordered Remote API
+    // stream has been processed. SDK send alone only enqueues WebSocket bytes.
+    // This bounds the application backlog without accessing SDK internals.
+    if (record.options.mode === 'latest') await session.info();
+    return;
+  }
   if (operation === 'history') {
     // Official advanced-publisher cache query, verified in stage 1; independent of topic/type.
     await new Promise((resolve, reject) => {

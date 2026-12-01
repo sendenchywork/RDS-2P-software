@@ -115,6 +115,7 @@ export class MotionPlayer {
 
   /** @param {Array<object>} steps */
   play(steps) {
+    if (this.controlAllowed?.() === false) return;
     this.stopGait();
     this.stopPolicy();
     this.steps = steps || [];
@@ -261,6 +262,7 @@ export class MotionPlayer {
 
   /** Вызывается из цикла симуляции с приращением модельного времени (сек). */
   tick(dt) {
+    if (this.controlAllowed?.() === false) return;
     this.simTime += dt;
     this.updateLyingContact();
     if (this.policyOn) {
@@ -395,6 +397,7 @@ export class MotionPlayer {
   }
 
   startGait() {
+    if (this.controlAllowed?.() === false) return;
     this.enableTorque();
     // База — текущая поза (нейтральная, если стоит).
     this.baseGaitCtrl = Float64Array.from(this.data.ctrl.subarray(0, this.model.nu));
@@ -416,6 +419,7 @@ export class MotionPlayer {
   /* ── нейросетевая политика ───────────────────────── */
 
   startPolicy(step = {}) {
+    if (this.controlAllowed?.() === false) return;
     this.enableTorque();
     this.stopGait();
     this.policy.reset();
@@ -448,6 +452,7 @@ export class MotionPlayer {
 
   /** 50 Гц: собрать obs → отправить в worker → ctrl из последнего ответа. */
   tickPolicy(dt = 0) {
+    if (this.controlAllowed?.() === false) return;
     if (!this.policy?.available) {
       // Воркер политики упал/поднимается — НЕ откат на трот: просим подняться
       // заново и мягко сводим приводы к нулевой стойке, пока ждём (секунды:
@@ -471,6 +476,7 @@ export class MotionPlayer {
   }
 
   relaxLimits(on) {
+    if (this.controlAllowed?.() === false) return;
     if (on === this.limitRelaxed) { return; }
     const lim = this.model.actuator_ctrllimited;
     for (let i = 0; i < lim.length; i++) {
@@ -486,6 +492,7 @@ export class MotionPlayer {
   }
 
   disableTorque() {
+    if (this.controlAllowed?.() === false) return;
     if (this.torqueOff) { return; }
     const m = this.model;
     this.gainBackup = Float64Array.from(m.actuator_gainprm);
@@ -503,6 +510,7 @@ export class MotionPlayer {
   }
 
   enableTorque() {
+    if (this.controlAllowed?.() === false) return;
     this.restoreLyingContact();
     if (!this.torqueOff) { return; }
     const m = this.model;

@@ -1,0 +1,10 @@
+services:
+  ros:
+    image: rds2p/ros2-zenoh-spike-ros:humble
+    build:
+      context: ..
+      dockerfile: tools/ros2-zenoh-spike/Dockerfile.ros
+    volumes:
+      - ${SPIKE_RESULTS:?Set SPIKE_RESULTS}:/results
+      - ${CLIENT_TEST_TOOLS:?Set CLIENT_TEST_TOOLS}:/client-tests:ro
+      - ${CLIENT_SCHEMA_TOOLS:?Set CLIENT_SCHEMA_TOOLS}:/schema-tools:ro

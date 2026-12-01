@@ -1,0 +1,611 @@
+{
+  "runId": "r9a57ea35c9224387a79835a4da7b4018",
+  "namespace": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim",
+  "versions": {
+    "rosBase": "ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c",
+    "rosDistro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "rmwDebVersion": "1.3.6-1jammy.20261105.210505",
+    "cycloneddsDebVersion": "0.10.5-2jammy.20260226.013234",
+    "zenohVersion": "1.10.2",
+    "ros2ddsImage": "eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+    "remoteApiBase": "eclipse/zenoh:1.10.2@sha256:1885c59e7df9f38f73cc3ec0ba5b8efccb566b059a9ae3dd9c3095dcf760b86f",
+    "remoteApiArchive": "https://github.com/eclipse-zenoh/zenoh-ts/releases/download/1.10.2/zenoh-ts-1.10.2-x86_64-unknown-linux-musl-standalone.zip",
+    "remoteApiSha256": "c61b2dee16d7f0d23c8a4e15b7e42996cc47f7103ff386e78e490950bea704e9",
+    "testPlatform": "linux/amd64",
+    "rosmsg": "5.0.5",
+    "rosmsg2Serialization": "3.1.2",
+    "webpack": "5.102.1"
+  },
+  "started": "2026-11-28T09:23:40.857Z",
+  "status": "PASS",
+  "tests": [
+    {
+      "id": "API-01",
+      "status": "PASS",
+      "details": {
+        "sdkSessions": 1,
+        "subscriptions": 3,
+        "publishers": 2,
+        "rosToBrowser": 30,
+        "browserToRos": 10
+      }
+    },
+    {
+      "id": "API-02",
+      "status": "PASS",
+      "details": {
+        "iterations": 100,
+        "before": 5,
+        "after": 5,
+        "callbacksAfterClose": 0
+      }
+    },
+    {
+      "id": "API-03",
+      "status": "PASS",
+      "details": {
+        "detachedFirstBuffer": true,
+        "first": [
+          0,
+          1,
+          127,
+          128,
+          254,
+          255
+        ],
+        "second": [
+          0,
+          1,
+          127,
+          128,
+          254,
+          255
+        ]
+      }
+    },
+    {
+      "id": "API-04",
+      "status": "PASS",
+      "details": {
+        "offlineBeforeConnect": "NOT_CONNECTED",
+        "closedHandle": "HANDLE_CLOSED",
+        "duringReconnect": "NOT_CONNECTED",
+        "noReplay": "lifecycle test",
+        "detectionMs": 2331.243300000002,
+        "recoveryMs": 2344.330600000001,
+        "droppedBytes": 547,
+        "generationBefore": 1,
+        "generationAfter": 2,
+        "registrationCounts": [
+          2,
+          2
+        ],
+        "cancelled": {
+          "closeMs": 0.900000000372529,
+          "snapshot": {
+            "state": "CLOSED",
+            "namespace": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim",
+            "generation": 0,
+            "lastError": null,
+            "activeSubscriptions": 0,
+            "activePublishers": 0,
+            "registered": 0,
+            "metrics": {
+              "sessionsOpened": 0,
+              "sessionsClosed": 0,
+              "connectAttempts": 1,
+              "concurrentAttempts": 0,
+              "maxConcurrentAttempts": 1,
+              "registrationAttempts": 0,
+              "staleEvents": 0,
+              "listenerErrors": 0,
+              "probeBusy": 0
+            },
+            "handles": []
+          }
+        }
+      }
+    },
+    {
+      "id": "API-05",
+      "status": "PASS",
+      "details": {
+        "good": 1,
+        "decodedErrors": 1,
+        "handlerErrors": 1,
+        "invalidNamesBeforeSDK": true,
+        "queues": [
+          {
+            "profile": "image",
+            "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/queue_image",
+            "received": 100,
+            "coalesced": 98,
+            "overflows": 0,
+            "pending": 1,
+            "inFlight": true,
+            "capacity": 1,
+            "peakPending": 1,
+            "delivered": 2
+          },
+          {
+            "profile": "test_reliable",
+            "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/queue_test_reliable",
+            "received": 1026,
+            "coalesced": 0,
+            "overflows": 1,
+            "pending": 1024,
+            "inFlight": true,
+            "capacity": 1024,
+            "peakPending": 1024,
+            "delivered": 1025
+          }
+        ]
+      }
+    },
+    {
+      "id": "API-06",
+      "status": "PASS",
+      "details": {
+        "expectedNames": [
+          "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        ],
+        "invalidNamesBeforeSDK": true
+      }
+    },
+    {
+      "id": "EXT-01",
+      "status": "PASS",
+      "details": {
+        "ros": {
+          "ready": true,
+          "received": {
+            "ack": [
+              "ack:Новый топик после запуска"
+            ]
+          },
+          "published": [],
+          "status": "PASS"
+        },
+        "infrastructureUnchanged": true
+      }
+    },
+    {
+      "id": "EXT-02",
+      "status": "PASS",
+      "details": {
+        "ros": {
+          "ready": true,
+          "received": {
+            "ack": [
+              {
+                "token": "18446744073709551615",
+                "counters": [
+                  "9007199254740993",
+                  "18446744073709551615"
+                ],
+                "data": [
+                  0,
+                  128,
+                  255
+                ],
+                "frame": "Панда 🐼",
+                "nestedX": 0.37
+              }
+            ]
+          },
+          "published": [],
+          "status": "PASS"
+        },
+        "baselineSchemaAbsent": true,
+        "transportAndInfrastructureUnchanged": true
+      }
+    }
+  ],
+  "revision": "c6bab24983425b5c3909c0429d4644dfd5eb5b05",
+  "sourceHashes": {
+    "experiments/rds-2p_mujoco_wasm/package-lock.json": "c2bf4ba3cf47d7e802b0f46d33fa3c6e3a51352e71ceb06ae4bbcff2d9462f7c",
+    "experiments/rds-2p_mujoco_wasm/package.json": "d35adc3fa055f85ebd996d76a16f0b9ae3a37d27911836424183bc5b67836a03",
+    "experiments/rds-2p_mujoco_wasm/src/ros/rosClient.js": "d741d94c485c497691ccf020ee5e23216ae0c5aa75bd56c1870f570c4f9844b2",
+    "experiments/rds-2p_mujoco_wasm/src/ros/rosCodecs.js": "9cb6764f80cb01b7a2932a95da3421a83e0eb066aef36a6e1cf310fc73169274",
+    "experiments/rds-2p_mujoco_wasm/src/ros/topicBindings.js": "74c49e395e2ab2a9681b7c1e1489725390ee96afbf30eda28a660f238c95e944",
+    "experiments/rds-2p_mujoco_wasm/src/ros/zenohTransport.js": "eb62cb31c79802aef21339bcac56286a153ac53fff68aa5b0a605b6a4a9f023d",
+    "experiments/rds-2p_mujoco_wasm/src/ros/zenohWorker.js": "ebb25e076d5747b26bebcdbd2d372e3b1d6e2b5a5ec0acb8ae86f1ac84e48b6a",
+    "tools/ros2-client-tests/bindings.js": "c5436856762dcffdd1a2355d8c93effe9141c3aef012484e5a9135dd77c811a1",
+    "tools/ros2-client-tests/browser.js": "f9cb8824ffea5e8376339f49a51bd9168c599335ee99a93d05085bbd24ad8ef4",
+    "tools/ros2-client-tests/compose.test.yaml": "0468d397f3f35c09a16ac0e8a3b2b46cf807aa2d846ad546957e503bf7b37dde",
+    "tools/ros2-client-tests/interfaces/browser_test_interfaces/msg/Envelope.msg": "2715c3497f46bf344d1235da443e8160e05b946a1c850346c0ce7201e867cccb",
+    "tools/ros2-client-tests/interfaces/browser_test_interfaces/package.xml": "f7442d8ee53d1449b562882ac0cefa08fc284f0fcf1dbf82c0eda6f6eaa36f4e",
+    "tools/ros2-client-tests/lifecycle.test.mjs": "867301edf85ced38d357be7acbd92668442c45ec42bf21e7feeb8de8367d4164",
+    "tools/ros2-client-tests/prepare_interfaces.sh": "0ae84d9b18b412f33d7e5f80dbc3876945be3dc1232eb2bb1f1715b5485cac6b",
+    "tools/ros2-client-tests/probe.py": "fd8caac4741b0247c4d2b70a01c098690ec27e500d4fda557e6ea4647d0d3d22",
+    "tools/ros2-client-tests/run.mjs": "b3d3cd3b6f82a88f314687267ae9aaf1c82b8822376d9a25f26aa133d7b6a216",
+    "tools/ros2-client-tests/webpack.config.cjs": "28bd79256cf4d6e2dee5ebdf7735ee413e6d0d6039c488c579a80c3409dcad3d",
+    "tools/ros2-client-tests/with-extension.sh": "df00f4832ae4f4b5bea84033aff949913b66413800ada7e2e932b7d31ad8a583",
+    "tools/ros2-zenoh-spike/compose.yaml": "0ccaa6d95c63f6a040677c1133a4715ac62f0b90756d78c7f3c946c0c5cf4205",
+    "tools/ros2-zenoh-spike/cyclonedds.xml": "2a43c77f537e243060b92521bcc2c37e804b2bf8085821fcc9d5d6b414be2854",
+    "tools/ros2-zenoh-spike/remote-api.json5": "fc13b55ffb5cc761ea898a02fb538323e93fceb3300d7a7e0e4a75c5b847a88f"
+  },
+  "lifecycleTests": "✔ expanded ROS names map once; invalid names never reach the transport (4.8876ms)\n✔ offline publication and closed handles fail without queuing; close is idempotent (2.6892ms)\n✔ a failed first registration preserves the original connection waiter across reconnect (534.0915ms)\n✔ session and handle generations suppress stale callbacks and restore each active handle once (530.8424ms)\n✔ client close cancels an unfinished SDK declaration and prevents late callbacks (15.3747ms)\n✔ decode, validation and callback errors are isolated; asynchronous validators are rejected (1.6744ms)\n✔ a late publication result is fenced and is never replayed into a new session (528.1916ms)\n✔ binding groups prevalidate and roll back partially registered resources (2.178ms)\n✔ local RPC pressure is not a disconnect; reentrant close uses the same completion (60.5285ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1810.5963\n",
+  "infrastructureBefore": [
+    {
+      "service": "remote-api",
+      "id": "4d6844ec615dc1209068667f9747de0226753a2bae9f11c9d69323036f3ebc09",
+      "image": "sha256:5f3626e57609024394fc895265c479da4a42ca28a483e679c9030ecc8538b7e5",
+      "startedAt": "2026-11-28T09:23:48.373065933Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros",
+      "id": "287bd0e688b378efa9ff696ad2bd9d2c3a4cc99ca29080f81cba06229021bdf6",
+      "image": "sha256:3c805006eff05aa69d9dc59eb78a7638d446768fc20fdd2e5e00225605f67006",
+      "startedAt": "2026-11-28T09:23:48.749055073Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros2dds",
+      "id": "aacd8c9aaab0e2523a17dff4d485794f284e9087dfa4113fd818e8c89efdfd59",
+      "image": "sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+      "startedAt": "2026-11-28T09:23:49.017729869Z",
+      "restartCount": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "connectionFault": {
+    "detectionMs": 2331.243300000002,
+    "recoveryMs": 2344.330600000001,
+    "droppedBytes": 547,
+    "generationBefore": 1,
+    "generationAfter": 2,
+    "registrationCounts": [
+      2,
+      2
+    ]
+  },
+  "infrastructureAfter": [
+    {
+      "service": "remote-api",
+      "id": "4d6844ec615dc1209068667f9747de0226753a2bae9f11c9d69323036f3ebc09",
+      "image": "sha256:5f3626e57609024394fc895265c479da4a42ca28a483e679c9030ecc8538b7e5",
+      "startedAt": "2026-11-28T09:23:48.373065933Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros",
+      "id": "287bd0e688b378efa9ff696ad2bd9d2c3a4cc99ca29080f81cba06229021bdf6",
+      "image": "sha256:3c805006eff05aa69d9dc59eb78a7638d446768fc20fdd2e5e00225605f67006",
+      "startedAt": "2026-11-28T09:23:48.749055073Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros2dds",
+      "id": "aacd8c9aaab0e2523a17dff4d485794f284e9087dfa4113fd818e8c89efdfd59",
+      "image": "sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+      "startedAt": "2026-11-28T09:23:49.017729869Z",
+      "restartCount": 0
+    }
+  ],
+  "finalState": {
+    "received": [
+      [
+        {
+          "data": "ROS:0:0:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:1:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:2:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:3:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:4:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:5:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:6:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:7:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:8:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        },
+        {
+          "data": "ROS:0:9:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/one"
+        }
+      ],
+      [
+        {
+          "data": "ROS:1:0:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:1:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:2:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:3:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:4:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:5:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:6:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:7:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:8:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        },
+        {
+          "data": "ROS:1:9:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/from_ros/two"
+        }
+      ],
+      [
+        {
+          "data": "ROS:2:0:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:1:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:2:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:3:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:4:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:5:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:6:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:7:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:8:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        },
+        {
+          "data": "ROS:2:9:Панда 🐼",
+          "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/absolute",
+          "key": "integration/r9a57ea35c9224387a79835a4da7b4018/absolute"
+        }
+      ]
+    ],
+    "errors": [
+      {
+        "code": "INVALID_LENGTH",
+        "message": "std_msgs/msg/String.data: invalid CDR string length 4294967295",
+        "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/bad",
+        "phase": "decode",
+        "at": 1795857845891
+      },
+      {
+        "code": "HANDLER_ERROR",
+        "message": "Expected handler error",
+        "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/throws",
+        "phase": "callback",
+        "at": 1795857845891
+      },
+      {
+        "code": "QUEUE_OVERFLOW",
+        "message": "Subscription FIFO capacity exceeded",
+        "topic": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim/queue_test_reliable",
+        "phase": "subscription",
+        "at": 1795857846354
+      },
+      {
+        "code": "TRANSPORT_TIMEOUT",
+        "message": "info deadline exceeded",
+        "topic": null,
+        "phase": "connection",
+        "at": 1795857870140
+      }
+    ],
+    "states": [
+      {
+        "state": "CONNECTING",
+        "generation": 0,
+        "at": 170.2000000011176
+      },
+      {
+        "state": "CONNECTED",
+        "generation": 1,
+        "at": 334.30000000074506
+      },
+      {
+        "state": "CLOSED",
+        "generation": 1,
+        "at": 27192.5
+      },
+      {
+        "state": "CONNECTING",
+        "generation": 0,
+        "at": 27205.599999999627
+      },
+      {
+        "state": "CONNECTED",
+        "generation": 1,
+        "at": 27349.900000000373
+      },
+      {
+        "state": "RECONNECTING",
+        "generation": 1,
+        "at": 34477.300000000745
+      },
+      {
+        "state": "CONNECTED",
+        "generation": 2,
+        "at": 37473.90000000037
+      }
+    ],
+    "cycleCallbacks": 0,
+    "stringExtension": [
+      "Новый топик после запуска"
+    ],
+    "typeExtension": [
+      {
+        "token": "18446744073709551614",
+        "nestedX": 0.37,
+        "data": [
+          0,
+          128,
+          255
+        ]
+      },
+      {
+        "token": "18446744073709551614",
+        "nestedX": 0.37,
+        "data": [
+          0,
+          128,
+          255
+        ]
+      },
+      {
+        "token": "18446744073709551614",
+        "nestedX": 0.37,
+        "data": [
+          0,
+          128,
+          255
+        ]
+      }
+    ]
+  },
+  "closed": {
+    "state": "CLOSED",
+    "namespace": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim",
+    "generation": 2,
+    "lastError": {
+      "code": "TRANSPORT_TIMEOUT",
+      "message": "info deadline exceeded",
+      "topic": null,
+      "phase": "connection",
+      "at": 1795857870140
+    },
+    "activeSubscriptions": 0,
+    "activePublishers": 0,
+    "registered": 0,
+    "metrics": {
+      "sessionsOpened": 2,
+      "sessionsClosed": 2,
+      "connectAttempts": 2,
+      "concurrentAttempts": 0,
+      "maxConcurrentAttempts": 1,
+      "registrationAttempts": 4,
+      "staleEvents": 0,
+      "listenerErrors": 0,
+      "probeBusy": 0
+    },
+    "handles": []
+  },
+  "cleanupSnapshot": {
+    "state": "CLOSED",
+    "namespace": "/integration/r9a57ea35c9224387a79835a4da7b4018/nested/sim",
+    "generation": 2,
+    "lastError": {
+      "code": "TRANSPORT_TIMEOUT",
+      "message": "info deadline exceeded",
+      "topic": null,
+      "phase": "connection",
+      "at": 1795857870140
+    },
+    "activeSubscriptions": 0,
+    "activePublishers": 0,
+    "registered": 0,
+    "metrics": {
+      "sessionsOpened": 2,
+      "sessionsClosed": 2,
+      "connectAttempts": 2,
+      "concurrentAttempts": 0,
+      "maxConcurrentAttempts": 1,
+      "registrationAttempts": 4,
+      "staleEvents": 0,
+      "listenerErrors": 0,
+      "probeBusy": 0
+    },
+    "handles": []
+  },
+  "finished": "2026-11-28T09:24:52.007Z"
+}

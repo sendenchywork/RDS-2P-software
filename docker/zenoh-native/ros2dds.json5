@@ -1,0 +1,13 @@
+{
+  mode: "peer",
+  connect: { endpoints: ["tcp/remote-api:7447"] },
+  scouting: { multicast: { enabled: false } },
+  plugins: {
+    ros2dds: {
+      namespace: "/",
+      ros_localhost_only: true,
+      reliable_routes_blocking: true,
+      transient_local_cache_multiplier: 1
+    }
+  }
+}

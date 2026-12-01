@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 const { values } = parseArgs({ options: {
   chrome: { type: 'string' }, python: { type: 'string', default: process.platform === 'win32' ? 'python' : 'python3' },
   out: { type: 'string' }, project: { type: 'string' },
+  'motor-fixtures': { type: 'boolean' },
 } });
 assert(typeof WebSocket === 'function', 'This audit requires Node.js 22 or newer');
 assert(values.chrome, 'Pass --chrome with an installed Chromium/Chrome executable');
@@ -116,6 +117,12 @@ try {
     await delay(500);
   }
   assert(snapshot?.model && snapshot?.player, `Scene failed to load: ${JSON.stringify(snapshot)}`);
+  if (values['motor-fixtures']) {
+    const fixtures = await evaluate(`(async () => { const m = await import('./tools/motor-tests/fixtures-browser.js'); return m.generateFixtures(__panda.sim); })()`);
+    await writeFile(path.join(out, 'motor-fixtures.json'), JSON.stringify(fixtures, null, 2));
+    record('motor-fixtures', { movingMotors: fixtures.individual.length, movements: fixtures.individual.map(f => f.movement) });
+    report.status = 'PASS';
+  } else {
   record('scene-load', snapshot);
   const finite = await evaluate(`(() => { const s = __panda.sim; s.setPaused(true); return { nq: s.model.nq, nv: s.model.nv, nu: s.model.nu, allFinite: Array.from(s.data.qpos).every(Number.isFinite), modelTime: s.data.time }; })()`);
   assert.equal(finite.nu, 12);
@@ -144,8 +151,16 @@ try {
   report.policy = policy;
   if (policy.available) {
     const start = await evaluate(`(() => { const s = __panda.sim; s.player.startPolicy({ vx: 0.1 }); return { policyOn: s.player.policyOn, t: s.data.time, ctrl: Array.from(s.data.ctrl) }; })()`);
-    await delay(2000);
-    const end = await evaluate(`(() => { const s = __panda.sim; const result = { policyOn: s.player.policyOn, t: s.data.time, ctrl: Array.from(s.data.ctrl), finite: Array.from(s.data.qpos).every(Number.isFinite) }; s.player.stopPolicy(); s.resetToHome(); return result; })()`);
+    // First inference is asynchronous and may compile kernels on a cold browser.
+    // Wait for actual actuation rather than assuming a fixed two-second startup.
+    let end;
+    const actionUntil = Date.now() + 15000;
+    do {
+      await delay(200);
+      end = await evaluate(`(() => { const s = __panda.sim; return { policyOn: s.player.policyOn, t: s.data.time, ctrl: Array.from(s.data.ctrl), finite: Array.from(s.data.qpos).every(Number.isFinite) }; })()`);
+      if (!end.policyOn || !end.finite || end.ctrl.some((value, i) => Math.abs(value - start.ctrl[i]) > 1e-6)) break;
+    } while (Date.now() < actionUntil);
+    await evaluate('__panda.sim.player.stopPolicy(); __panda.sim.resetToHome();');
     assert(start.policyOn && end.policyOn && end.t > start.t && end.finite);
     assert(end.ctrl.some((value, i) => Math.abs(value - start.ctrl[i]) > 1e-6), 'Policy did not change actuator control');
     record('local-walking-policy', { start, end });
@@ -155,6 +170,7 @@ try {
   const shot = await cdp('Page.captureScreenshot', { format: 'png' });
   await writeFile(path.join(out, 'scene.png'), Buffer.from(shot.data, 'base64'));
   report.status = report.tests.some(test => test.status !== 'PASS') ? 'BLOCKED' : 'PASS';
+  }
 } catch (error) {
   report.status = 'FAIL';
   report.error = error.stack;

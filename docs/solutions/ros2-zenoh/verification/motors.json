@@ -1,0 +1,862 @@
+{
+  "runId": "r2d1f2e224b2d474195d167f0312eaa07",
+  "namespace": "/integration/r2d1f2e224b2d474195d167f0312eaa07/nested/sim",
+  "versions": {
+    "rosBase": "ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c",
+    "rosDistro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "rmwDebVersion": "1.3.6-1jammy.20261105.210505",
+    "cycloneddsDebVersion": "0.10.5-2jammy.20260226.013234",
+    "zenohVersion": "1.10.2",
+    "ros2ddsImage": "eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+    "remoteApiBase": "eclipse/zenoh:1.10.2@sha256:1885c59e7df9f38f73cc3ec0ba5b8efccb566b059a9ae3dd9c3095dcf760b86f",
+    "remoteApiArchive": "https://github.com/eclipse-zenoh/zenoh-ts/releases/download/1.10.2/zenoh-ts-1.10.2-x86_64-unknown-linux-musl-standalone.zip",
+    "remoteApiSha256": "c61b2dee16d7f0d23c8a4e15b7e42996cc47f7103ff386e78e490950bea704e9",
+    "testPlatform": "linux/amd64",
+    "rosmsg": "5.0.5",
+    "rosmsg2Serialization": "3.1.2",
+    "webpack": "5.102.1"
+  },
+  "started": "2026-11-29T16:52:05.872Z",
+  "status": "PASS",
+  "tests": [
+    {
+      "id": "PHY-01",
+      "status": "PASS",
+      "details": {
+        "id": 1,
+        "movement": 0.19999999999761447,
+        "targetError": 0,
+        "ctrlError": 0,
+        "qposError": 0,
+        "qvelError": 0
+      }
+    },
+    {
+      "id": "PHY-02",
+      "status": "PASS",
+      "details": {
+        "individual": [
+          {
+            "id": 1,
+            "movement": 0.19999999999761447,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 2,
+            "movement": 0.199999999998131,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 3,
+            "movement": 0.13304001722888747,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 4,
+            "movement": 0.199999999997513,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 5,
+            "movement": 0.19999999999825713,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 6,
+            "movement": 0.1282378463492122,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 7,
+            "movement": 0.19999999999758977,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 8,
+            "movement": 0.19999999999805707,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 9,
+            "movement": 0.1331638666242223,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 10,
+            "movement": 0.19999999999775764,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 11,
+            "movement": 0.199999999998172,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          },
+          {
+            "id": 12,
+            "movement": 0.13221169681906897,
+            "targetError": 0,
+            "ctrlError": 0,
+            "qposError": 0,
+            "qvelError": 0
+          }
+        ],
+        "reorderedGroup": {
+          "targetError": 0,
+          "ctrlError": 0,
+          "qposError": 0,
+          "qvelError": 0
+        }
+      }
+    },
+    {
+      "id": "PHY-03",
+      "status": "PASS",
+      "details": {
+        "shinMotorPreserved": 0.1,
+        "shinJointBefore": -0.2840646266272455,
+        "shinJointAfter": -0.19211483256980566
+      }
+    },
+    {
+      "id": "PHY-04",
+      "status": "PASS",
+      "details": {
+        "pendingGroups": 1,
+        "preservedPartialTargets": true,
+        "targetError": 0,
+        "ctrlError": 0,
+        "qposError": 0,
+        "qvelError": 0
+      }
+    },
+    {
+      "id": "PHY-05",
+      "status": "PASS",
+      "details": {
+        "rejectedFromRos": [
+          "Неизвестный motor_id: 13",
+          "Повтор motor_id: 1",
+          "Мотор 1: требуется конечный target_position",
+          "Мотор 1: требуется конечный target_position",
+          "Мотор 1: требуется конечный target_position",
+          "Мотор 1: 100 вне [-1.7539, 0.9817] рад",
+          "shin_fl_joint: угол -1.3085 вне [-1.134464, 0.523599] рад",
+          "Ожидается массив commands из 1–12 элементов"
+        ],
+        "nonRepresentableFieldTypesRejectedByHandler": 2,
+        "pendingValidGroupUnchanged": true
+      }
+    },
+    {
+      "id": "PHY-06",
+      "status": "PASS",
+      "details": {
+        "unsupported": [
+          {
+            "field": {
+              "target_velocity": 0.1
+            },
+            "bytes": 53,
+            "reason": "Мотор 1: поддерживаются только target_velocity=0, target_acceleration=0, ignore_limits=false"
+          },
+          {
+            "field": {
+              "target_acceleration": 0.1
+            },
+            "bytes": 53,
+            "reason": "Мотор 1: поддерживаются только target_velocity=0, target_acceleration=0, ignore_limits=false"
+          },
+          {
+            "field": {
+              "ignore_limits": true
+            },
+            "bytes": 53,
+            "reason": "Мотор 1: поддерживаются только target_velocity=0, target_acceleration=0, ignore_limits=false"
+          }
+        ],
+        "pendingValidGroupUnchanged": true
+      }
+    },
+    {
+      "id": "PHY-07",
+      "status": "PASS",
+      "details": {
+        "localSourcesBlocked": true,
+        "torqueLimitsPreserved": true,
+        "localControlRestored": true
+      }
+    },
+    {
+      "id": "PHY-08",
+      "status": "PASS",
+      "details": {
+        "pauseRejectsAndStopsTime": true,
+        "resumeRequiresNewRegistration": true,
+        "resetRequiresNewCommand": true,
+        "detectionMs": 2187.6414000000004,
+        "lostLinkHoldsAppliedControl": true,
+        "reconnectDoesNotRearm": true,
+        "explicitRearmWorks": true
+      }
+    },
+    {
+      "id": "BASE-01",
+      "status": "PASS",
+      "details": {
+        "motorChecks": "PASS",
+        "angleChecks": "PASS",
+        "frozenOriginalComparison": true
+      }
+    }
+  ],
+  "revision": "f9f69673582c003b17fe25c723d64c0b3903e617",
+  "sourceHashes": {
+    "docker/zenoh-native.compose.yaml": "0f136ca46f37d330079cc57672bc2141c1ac64a1be70e97efe5d32156ace566f",
+    "docker/zenoh-native/cyclonedds.xml": "2a43c77f537e243060b92521bcc2c37e804b2bf8085821fcc9d5d6b414be2854",
+    "docker/zenoh-native/remote-api.Dockerfile": "59210577c5b4ca69367030b284591d11e30437fa08dc52d68d1c105f7b09d790",
+    "docker/zenoh-native/remote-api.json5": "fc13b55ffb5cc761ea898a02fb538323e93fceb3300d7a7e0e4a75c5b847a88f",
+    "docker/zenoh-native/ros.Dockerfile": "59a30471998bc2e1bfd0fda761a8d7de280eabd511d11ccb5e7f4a0841c7835c",
+    "docker/zenoh-native/ros2dds.json5": "5d6cf928634feee23f45ab6c94a1ea08288fbfe55b56ae4d434189cf8dd1aeb3",
+    "docker/zenoh-native/run.mjs": "89ace052c789de5ea1369823304e1498fe99f099050e5eb75663a4881a044fb1",
+    "experiments/rds-2p_mujoco_wasm/index.html": "ab23f9e441008760f45876de57a7d4cfa9955450d46a3e814bddfdce5449838f",
+    "experiments/rds-2p_mujoco_wasm/package-lock.json": "7ec797144dc28ff0904a47fdc7d7ce93addd2e16ddd2d047bd9848d623c81971",
+    "experiments/rds-2p_mujoco_wasm/package.json": "bf9f5193330604d78c10a1d1f180749238cdbbe431fba8340da4ef644e965509",
+    "experiments/rds-2p_mujoco_wasm/src/ros/bridgeHealth.js": "4ef1465a200d6b58b2e6b4c3137cfb25c88d1c42e9b593c8d8c1a7603c54ead9",
+    "experiments/rds-2p_mujoco_wasm/src/ros/rosClient.js": "fb2199cb539a1ee13a75d83127001a1a391ba008de56c0fe92b427c55c24286a",
+    "experiments/rds-2p_mujoco_wasm/src/ros/rosCodecs.js": "9cb6764f80cb01b7a2932a95da3421a83e0eb066aef36a6e1cf310fc73169274",
+    "experiments/rds-2p_mujoco_wasm/src/ros/topicBindings.js": "74c49e395e2ab2a9681b7c1e1489725390ee96afbf30eda28a660f238c95e944",
+    "experiments/rds-2p_mujoco_wasm/src/ros/zenohTransport.js": "b90badb924f2e1983e87efeb2c33c88a8d730e94d3200b270c61d411cf8ad0ad",
+    "experiments/rds-2p_mujoco_wasm/src/ros/zenohWorker.js": "b6b5b3c919f6ef51da825991329b429bab96d09701943f4315e8656035f6d9b2",
+    "experiments/rds-2p_mujoco_wasm/src/sim/externalMotors.js": "2d2ffcf2471ee6ee1e169e31affaeac157f49f12560dac0ac0294e25e5c1bc61",
+    "experiments/rds-2p_mujoco_wasm/src/sim/motionPlayer.js": "0499c93b10847ba9f6d6b1ed9a1f5f11880864b7efd30814860ee7785fa63330",
+    "experiments/rds-2p_mujoco_wasm/src/sim/motorAngles.js": "3c0187c1c910f69cac6ba77f064a320cc5d787609f2b3f1a166be9acbaffc416",
+    "experiments/rds-2p_mujoco_wasm/src/sim/rosBindings.js": "e8230e96b483568a6e007bbdedd3e7993d19b3839c5c4d88c3b89bfa7e6421b9",
+    "experiments/rds-2p_mujoco_wasm/src/sim/rosFeedback.js": "94d33aa15ce95c3abcfae5df41ecfb102d8bf34370df7fde66e4f1a6675796ef",
+    "experiments/rds-2p_mujoco_wasm/src/sim/rosMotorControl.js": "1d96c6433636a437ebb56f421787775a510a44e4ed0c165787b21907d5255d88",
+    "experiments/rds-2p_mujoco_wasm/src/sim/sim.js": "0071e01ec12d54755fed954b870d6ea9eb64dca1c7ca1518dddc537e8830061a",
+    "experiments/rds-2p_mujoco_wasm/src/ui/zenohControl.js": "58b76ad41f44bb59b77de5c12907e8cdf6e6cfa762bcdd31cc6a0e5f5e26bfb5",
+    "experiments/rds-2p_mujoco_wasm/src/vision/vision.js": "8fbd99b3de5bcbd33b8ec3ff884e33a855496f36e0e642abbf16e06a5def8974",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/baseline/externalMotors.js": "cabd71c9900d3bd28f9bfc378a446c2bdd516a54ddd0d2ee656b7e655a6ad4df",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/baseline/motorAngles.js": "3c0187c1c910f69cac6ba77f064a320cc5d787609f2b3f1a166be9acbaffc416",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/browser.js": "b42b874900cc747b9383dd6473d3ca71afd1f40dc7127077cf9e05e17f3d5db0",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/fixtures-browser.js": "82b90fe316cabdeeda2cf3dfbd198946134555ccb561dc1d345da697df04d54d",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/fixtures.json": "05828d49d905b077a168448efd8d1f180d328cdf91029792568d69d90e046484",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/provenance.json": "a2c2878759e9efd9d78c4223af2376fca46e2c98dcfae8d9d07160cb8b1fc386",
+    "experiments/rds-2p_mujoco_wasm/tools/motor-tests/vision-capture.test.mjs": "cf900189f99142b8998562e381e84e48151ba1459b11b90c38f8c653304f8454",
+    "experiments/rds-2p_mujoco_wasm/tools/prepare_ros_web.mjs": "d89637d5619188d473f470b1c3e1733c245368e46e3b4b3e0b2435b1399003df",
+    "experiments/rds-2p_mujoco_wasm/tools/zenoh/native.js": "295d65dc2802c9b91abb9fc94ef51f16df61723694433e35697b64d03f0a7f5e",
+    "experiments/rds-2p_mujoco_wasm/tools/zenoh/native.webpack.cjs": "a5aac89ac7f1da602e6931b2a14730fa80426e215dc4d1135b90f6c2d1971112",
+    "tools/ros2-client-tests/acceptance_probe.py": "bcbedac583a43c2e4ec5188e88bb578f166ae26f08d461385ceb316d1af77687",
+    "tools/ros2-client-tests/bindings.js": "c5436856762dcffdd1a2355d8c93effe9141c3aef012484e5a9135dd77c811a1",
+    "tools/ros2-client-tests/bridge-health.test.mjs": "0d200b861771ad11bd1f32b0c6c10308c44bd92113c807ad90ce66051543d4d5",
+    "tools/ros2-client-tests/browser.js": "1d2d505cc3cc4552139d3d294888644f3dae010f88b1200a4375250892e8309d",
+    "tools/ros2-client-tests/compose.qos.yaml": "da07edbe42aaccaee594b6730d68cb344832db538713048ca7cd952be037d8dd",
+    "tools/ros2-client-tests/compose.test.yaml": "0468d397f3f35c09a16ac0e8a3b2b46cf807aa2d846ad546957e503bf7b37dde",
+    "tools/ros2-client-tests/fault-load-suite.mjs": "682ba2de513ecff04c485a81d20805a43ce7a792dfe488de9c59de6e93170938",
+    "tools/ros2-client-tests/feedback-browser.js": "623310d6173b4fc483f5b3fabd54adff3afe4ec0b6dc4ff16201fb2fe155d187",
+    "tools/ros2-client-tests/feedback-suite.mjs": "6266aadc35b27913b4a739e43eb68298af99ff62ab6cbb336a80b65641f8e0f5",
+    "tools/ros2-client-tests/feedback_probe.py": "4985dc1fd9be88e0033b3f916b4c802d6a2202cc4a00228c1998d9ba71a4a6ad",
+    "tools/ros2-client-tests/interfaces/browser_test_interfaces/msg/Envelope.msg": "2715c3497f46bf344d1235da443e8160e05b946a1c850346c0ce7201e867cccb",
+    "tools/ros2-client-tests/interfaces/browser_test_interfaces/package.xml": "f7442d8ee53d1449b562882ac0cefa08fc284f0fcf1dbf82c0eda6f6eaa36f4e",
+    "tools/ros2-client-tests/jpeg-decoder.mjs": "951b04f9b6867a661ac7d5116d057f1b7691e564f97300694cf581044263678c",
+    "tools/ros2-client-tests/lifecycle.test.mjs": "867301edf85ced38d357be7acbd92668442c45ec42bf21e7feeb8de8367d4164",
+    "tools/ros2-client-tests/motor-suite.mjs": "01ce2bb6afcbe738ee53143320501220902dbef9bfd2fc1560c2158da43d5964",
+    "tools/ros2-client-tests/prepare_interfaces.sh": "0ae84d9b18b412f33d7e5f80dbc3876945be3dc1232eb2bb1f1715b5485cac6b",
+    "tools/ros2-client-tests/probe.py": "fd8caac4741b0247c4d2b70a01c098690ec27e500d4fda557e6ea4647d0d3d22",
+    "tools/ros2-client-tests/qos-browser.js": "26bdf04239fc83d51e0c37be30c5cc10e08f23228efb577a20932175d06b8b71",
+    "tools/ros2-client-tests/qos-suite.mjs": "f15738492c60298301b9e790402e30e774a34bf98e56caf4868ef96faad12fcb",
+    "tools/ros2-client-tests/qos_probe.py": "e0fd3d3a6ad2fc44147f860e2e145a190eb8aeeede73f7976587b6b3c1239dcf",
+    "tools/ros2-client-tests/run.mjs": "ce48edf9db3b3b367dab7ddfcb638dda53dbc7df8dc09d71b9f8302596afffc4",
+    "tools/ros2-client-tests/webpack.config.cjs": "28bd79256cf4d6e2dee5ebdf7735ee413e6d0d6039c488c579a80c3409dcad3d",
+    "tools/ros2-client-tests/with-extension.sh": "df00f4832ae4f4b5bea84033aff949913b66413800ada7e2e932b7d31ad8a583",
+    "tools/ros2-zenoh-spike/compose.yaml": "0ccaa6d95c63f6a040677c1133a4715ac62f0b90756d78c7f3c946c0c5cf4205",
+    "tools/ros2-zenoh-spike/cyclonedds.xml": "2a43c77f537e243060b92521bcc2c37e804b2bf8085821fcc9d5d6b414be2854",
+    "tools/ros2-zenoh-spike/remote-api.json5": "fc13b55ffb5cc761ea898a02fb538323e93fceb3300d7a7e0e4a75c5b847a88f"
+  },
+  "lifecycleTests": "✔ expanded ROS names map once; invalid names never reach the transport (7.3832ms)\n✔ offline publication and closed handles fail without queuing; close is idempotent (3.7018ms)\n✔ a failed first registration preserves the original connection waiter across reconnect (523.725ms)\n✔ session and handle generations suppress stale callbacks and restore each active handle once (517.5158ms)\n✔ client close cancels an unfinished SDK declaration and prevents late callbacks (15.4413ms)\n✔ decode, validation and callback errors are isolated; asynchronous validators are rejected (2.0913ms)\n✔ a late publication result is fenced and is never replayed into a new session (527.9937ms)\n✔ binding groups prevalidate and roll back partially registered resources (2.1369ms)\n✔ local RPC pressure is not a disconnect; reentrant close uses the same completion (60.2656ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1805.7893\n",
+  "infrastructureBefore": [
+    {
+      "service": "remote-api",
+      "id": "7a7e834847f1dc0cf9dba13b38d1a4dade172d0b901bb96532e2b5be8091e7d0",
+      "image": "sha256:3f268a733ed837731527522601218710441e1ba1db298edead41c643011b280b",
+      "startedAt": "2026-11-29T16:52:08.848149868Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros",
+      "id": "676c6cabca1936b31ac1d0af0face34bde9805325a1a84b89ddde755ace03c34",
+      "image": "sha256:3c805006eff05aa69d9dc59eb78a7638d446768fc20fdd2e5e00225605f67006",
+      "startedAt": "2026-11-29T16:52:09.268627737Z",
+      "restartCount": 0
+    },
+    {
+      "service": "ros2dds",
+      "id": "6d000ae99b650ef030017a77871ddb735790de5507103332e945e1e574d98fc5",
+      "image": "sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+      "startedAt": "2026-11-29T16:52:09.620167222Z",
+      "restartCount": 0
+    }
+  ],
+  "resolvedCompose": {
+    "name": "rds2p-client-r2d1f2e224b2",
+    "networks": {
+      "default": {
+        "name": "rds2p-client-r2d1f2e224b2_default",
+        "ipam": {}
+      }
+    },
+    "services": {
+      "remote-api": {
+        "command": [
+          "--config",
+          "/etc/zenoh/native.json5"
+        ],
+        "entrypoint": null,
+        "image": "rds2p/zenoh-remote-api:1.10.2",
+        "networks": {
+          "default": null
+        },
+        "volumes": [
+          {
+            "type": "bind",
+            "source": "C:\\Users\\fedor\\OneDrive\\Рабочий стол\\Panda\\RDS-2P-software\\docker\\zenoh-native\\remote-api.json5",
+            "target": "/etc/zenoh/native.json5",
+            "read_only": true,
+            "bind": {}
+          }
+        ],
+        "ports": [
+          {
+            "mode": "ingress",
+            "host_ip": "127.0.0.1",
+            "target": 10000,
+            "published": "54741",
+            "protocol": "tcp"
+          }
+        ]
+      },
+      "ros": {
+        "command": [
+          "sleep",
+          "infinity"
+        ],
+        "entrypoint": null,
+        "environment": {
+          "CYCLONEDDS_URI": "file:///etc/cyclonedds/native.xml",
+          "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp",
+          "ROS_DOMAIN_ID": "58",
+          "ROS_LOCALHOST_ONLY": "1"
+        },
+        "image": "rds2p/ros2-zenoh-spike-ros:humble",
+        "networks": {
+          "default": null
+        },
+        "volumes": [
+          {
+            "type": "bind",
+            "source": "C:\\Users\\fedor\\OneDrive\\Рабочий стол\\Panda\\RDS-2P-software\\docker\\zenoh-native\\cyclonedds.xml",
+            "target": "/etc/cyclonedds/native.xml",
+            "read_only": true,
+            "bind": {}
+          },
+          {
+            "type": "bind",
+            "source": "C:/Users/fedor/OneDrive/Рабочий стол/Panda/RDS-2P-software/build/ros2-motor-tests/r2d1f2e224b2d474195d167f0312eaa07",
+            "target": "/results",
+            "bind": {}
+          },
+          {
+            "type": "bind",
+            "source": "C:/Users/fedor/OneDrive/Рабочий стол/Panda/RDS-2P-software/tools/ros2-client-tests",
+            "target": "/client-tests",
+            "read_only": true,
+            "bind": {}
+          },
+          {
+            "type": "bind",
+            "source": "C:/Users/fedor/OneDrive/Рабочий стол/Panda/RDS-2P-software/tools/ros2-schema",
+            "target": "/schema-tools",
+            "read_only": true,
+            "bind": {}
+          }
+        ],
+        "build": {
+          "context": "C:\\Users\\fedor\\OneDrive\\Рабочий стол\\Panda\\RDS-2P-software",
+          "dockerfile": "tools/ros2-zenoh-spike/Dockerfile.ros"
+        }
+      },
+      "ros2dds": {
+        "command": [
+          "--config",
+          "/etc/zenoh/native.json5"
+        ],
+        "entrypoint": null,
+        "environment": {
+          "CYCLONEDDS_URI": "file:///etc/cyclonedds/native.xml",
+          "ROS_DISTRO": "humble",
+          "ROS_DOMAIN_ID": "58",
+          "ROS_LOCALHOST_ONLY": "1",
+          "RUST_LOG": "zenoh_plugin_ros2dds=info,zenoh_bridge_ros2dds=info"
+        },
+        "image": "eclipse/zenoh-bridge-ros2dds:1.10.2@sha256:0183b7e83790a8c57a069743776c2d913041760eb19e64d8cc4fbf7374269034",
+        "network_mode": "service:ros",
+        "volumes": [
+          {
+            "type": "bind",
+            "source": "C:\\Users\\fedor\\OneDrive\\Рабочий стол\\Panda\\RDS-2P-software\\docker\\zenoh-native\\cyclonedds.xml",
+            "target": "/etc/cyclonedds/native.xml",
+            "read_only": true,
+            "bind": {}
+          },
+          {
+            "type": "bind",
+            "source": "C:\\Users\\fedor\\OneDrive\\Рабочий стол\\Panda\\RDS-2P-software\\docker\\zenoh-native\\ros2dds.json5",
+            "target": "/etc/zenoh/native.json5",
+            "read_only": true,
+            "bind": {}
+          }
+        ],
+        "depends_on": {
+          "remote-api": {
+            "condition": "service_started",
+            "required": true
+          },
+          "ros": {
+            "condition": "service_started",
+            "required": true
+          }
+        }
+      }
+    }
+  },
+  "fixtureProvenance": {
+    "revision": "f9f6967",
+    "generatedBeforeMotorIntegration": true,
+    "files": {
+      "baseline/externalMotors.js": "3c7b0bcaf6aa20c7a997ab71f6be953ed7f8b3b392d676d192219485532b153d",
+      "baseline/motorAngles.js": "d1f1894aef1e51a7e6f0f86b09081eb0a74f7f5a4a6229bc1537197db5eec69c",
+      "fixtures.json": "05828d49d905b077a168448efd8d1f180d328cdf91029792568d69d90e046484"
+    },
+    "hashNormalization": "UTF-8 text with LF line endings"
+  },
+  "motorUnitChecks": "ID 1 ctrl at 0.2 s: -0.0931\nOK: ROS mapping, 12 motors, coupled partial updates, atomic rejection, qpos/qvel addresses\n",
+  "cameraOwnershipTests": "✔ an active capture consumer survives local pause; release restores the hidden view (1.406ms)\n✔ multiple consumers retain capture until the last release (0.3381ms)\n✔ local resume and active ball following retain their original behavior (0.8887ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 188.2185\n",
+  "motorAngleChecks": "■ цифровой нуль: units=[500.0, 553.6, 426.9, 505.0, 451.4, 563.1, 495.0, 568.6, 349.9, 530.0, 490.4, 626.1]\n  угол max |q| = 1.33e-15 рад ✓\n■ таблица углов (assets/pose_angles.json):\n  position_0      ✓\n  position_1      ✓\n  position_2      ✓\n  position_give   ✓\n  position_3_0    ✓\n  position_3_1    ✓\n  position_3_2    ✓\n  position_3_3    ✓  вне ctrlrange: hip_fl, shin_fl, hip_fr, hip_bl, shin_bl (MuJoCo клампнет)\n  position_3_4    ✓  вне ctrlrange: hip_fl, shin_fl, hip_fr, hip_bl, shin_bl, hip_br (MuJoCo клампнет)\n  position_3_5    ✓\n  position_4_0    ✓  вне ctrlrange: shin_bl (MuJoCo клампнет)\n  position_4_1    ✓\n  position_4_2    ✓\n  position_4_3    ✓\n  position_4_4    ✓\n  position_4_n    ✓\n  position_4_n_1  ✓\n■ позы пресета:\n  position_0     ✓  бедро [-0.09…0.09]  таз [0.22…0.45]  голень [-0.45…-0.36]\n  position_1     ✓  бедро [-0.09…0.04]  таз [-0.01…0.09]  голень [-0.12…0.03]\n  position_2     ✓  бедро [-0.09…0.09]  таз [-0.14…0.22]  голень [-0.74…0.19]\n  position_give  ✓  бедро [-0.09…0.10]  таз [-0.14…0.30]  голень [-0.56…-0.06]\n  position_3_0   ✓  бедро [-0.09…0.09]  таз [0.22…0.45]  голень [-0.45…-0.36]\n  position_3_1   ✓  бедро [-0.46…0.22]  таз [-0.34…-0.14]  голень [-0.91…0.30]\n  position_3_2   ✓  бедро [0.47…0.60]  таз [-0.34…-0.14]  голень [-0.91…0.30]\n  position_3_3   ✓  бедро [-0.99…0.64]  таз [0.87…2.11]  голень [-1.26…-0.85]\n  position_3_4   ✓  бедро [0.00…0.64]  таз [1.35…2.11]  голень [-1.26…-0.97]\n  position_3_5   ✓  бедро [-0.09…0.04]  таз [-0.01…0.09]  голень [-0.12…0.03]\n  position_4_0   ✓  бедро [-0.09…0.09]  таз [0.61…0.90]  голень [-1.16…-0.96]\n  position_4_1   ✓  бедро [-0.09…0.09]  таз [-0.14…0.63]  голень [-0.92…0.36]\n  position_4_2   ✓  бедро [-0.09…0.09]  таз [-0.14…0.63]  голень [-0.92…0.36]\n  position_4_3   ✓  бедро [-0.09…0.09]  таз [-0.14…0.79]  голень [-0.93…0.36]\n  position_4_4   ✓  бедро [-0.09…0.09]  таз [-0.14…0.95]  голень [-1.03…0.36]\n  position_4_n_1 ✓  бедро [-0.09…0.09]  таз [0.02…0.30]  голень [0.07…0.28]\n  position_4_n   ✓  бедро [-0.09…0.09]  таз [0.30…0.72]  голень [-0.88…0.13]\n\nвсе проверки пройдены\n",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "mapping": [
+    {
+      "id": 1,
+      "joint": "leg_block_fl_joint",
+      "act": 0,
+      "lo": -0.959931,
+      "hi": 1.745329,
+      "pos": 7,
+      "vel": 6,
+      "motorRange": [
+        -1.7538514039938418,
+        0.9817477246845995
+      ]
+    },
+    {
+      "id": 2,
+      "joint": "hip_fl_joint",
+      "act": 1,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 8,
+      "vel": 7,
+      "motorRange": [
+        -1.2118448476575525,
+        1.8867964083782145
+      ]
+    },
+    {
+      "id": 3,
+      "joint": "shin_fl_joint",
+      "act": 2,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 9,
+      "vel": 8,
+      "motorRange": [
+        -0.7311975241140506,
+        1.4828481258256971
+      ]
+    },
+    {
+      "id": 4,
+      "joint": "leg_block_fr_joint",
+      "act": 3,
+      "lo": -1.745329,
+      "hi": 0.959931,
+      "pos": 10,
+      "vel": 9,
+      "motorRange": [
+        -1.7589646733932407,
+        0.6596117525224653
+      ]
+    },
+    {
+      "id": 5,
+      "joint": "hip_fr_joint",
+      "act": 4,
+      "lo": -1.047198,
+      "hi": 1.0472,
+      "pos": 11,
+      "vel": 10,
+      "motorRange": [
+        -1.27320408045034,
+        1.6924921712010543
+      ]
+    },
+    {
+      "id": 6,
+      "joint": "shin_fr_joint",
+      "act": 5,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 12,
+      "vel": 11,
+      "motorRange": [
+        -1.0124273410809932,
+        0.9766344552852005
+      ]
+    },
+    {
+      "id": 7,
+      "joint": "leg_block_bl_joint",
+      "act": 6,
+      "lo": -0.959931,
+      "hi": 1.745329,
+      "pos": 13,
+      "vel": 12,
+      "motorRange": [
+        -1.8152106367866292,
+        0.5062136705404966
+      ]
+    },
+    {
+      "id": 8,
+      "joint": "hip_bl_joint",
+      "act": 7,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 14,
+      "vel": 13,
+      "motorRange": [
+        -1.1862785006605576,
+        1.825437175585427
+      ]
+    },
+    {
+      "id": 9,
+      "joint": "shin_bl_joint",
+      "act": 8,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 15,
+      "vel": 14,
+      "motorRange": [
+        -0.8794823366966203,
+        1.5186410116214897
+      ]
+    },
+    {
+      "id": 10,
+      "joint": "leg_block_br_joint",
+      "act": 9,
+      "lo": -1.745329,
+      "hi": 0.959931,
+      "pos": 16,
+      "vel": 15,
+      "motorRange": [
+        -1.7998708285884324,
+        0.5522330951350872
+      ]
+    },
+    {
+      "id": 11,
+      "joint": "hip_br_joint",
+      "act": 10,
+      "lo": -1.0472,
+      "hi": 1.0472,
+      "pos": 17,
+      "vel": 16,
+      "motorRange": [
+        -1.3089969662461327,
+        1.71294524879865
+      ]
+    },
+    {
+      "id": 12,
+      "joint": "shin_br_joint",
+      "act": 11,
+      "lo": -1.134464,
+      "hi": 0.523599,
+      "pos": 18,
+      "vel": 17,
+      "motorRange": [
+        -0.8845956060960193,
+        1.2885438886485368
+      ]
+    }
+  ],
+  "finalMotorState": {
+    "state": "ACTIVE",
+    "enabled": true,
+    "connected": true,
+    "epoch": 44,
+    "pending": false,
+    "pendingTargets": null,
+    "subscription": true,
+    "lastError": null,
+    "metrics": {
+      "accepted": 24,
+      "rejected": 11,
+      "coalesced": 1,
+      "applied": 20,
+      "ignored": 0
+    },
+    "ctrl": [
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467
+    ],
+    "theta": [
+      0.2,
+      0.65,
+      0.1,
+      -0.2,
+      0.65,
+      0.1,
+      0.2,
+      0.65,
+      0.1,
+      -0.2,
+      0.65,
+      0.1
+    ],
+    "targets": [
+      -0.2,
+      0.13539999999999996,
+      -0.19211483256980566,
+      -0.2,
+      0.13539999999999996,
+      -0.19211483256980566,
+      -0.2,
+      0.13539999999999996,
+      -0.19211483256980566,
+      -0.2,
+      0.13539999999999996,
+      -0.19211483256980566
+    ],
+    "ramp": [
+      -0.04785844998642636,
+      0.04785844998642636,
+      -0.04785844998642636,
+      -0.04785844998642636,
+      0.04785844998642636,
+      -0.04785844998642636,
+      -0.04785844998642636,
+      0.04785844998642636,
+      -0.04785844998642636,
+      -0.04785844998642636,
+      0.04785844998642636,
+      -0.04785844998642636
+    ],
+    "applied": [
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467,
+      -0.017498244680436467,
+      0.017498244680436467,
+      -0.017498244680436467
+    ],
+    "qpos": [
+      -0.039225357403245446,
+      -0.0008565496359988646,
+      0.47814222720316063,
+      0.9982730603113197,
+      0.010001587927965643,
+      0.05785951867003659,
+      -0.001772398054374983,
+      -0.01350939066382536,
+      0.013463707335948146,
+      -0.013581622750396679,
+      -0.013428198126367462,
+      0.013456542526310114,
+      -0.013583099641453173,
+      -0.01350546961703825,
+      0.013475372576909707,
+      -0.013590622624476283,
+      -0.013450010996508355,
+      0.013467798197858151,
+      -0.0135919761044287,
+      0.75,
+      0,
+      0.065,
+      1,
+      0,
+      0,
+      0,
+      0.55,
+      0.32,
+      0.065,
+      1,
+      0,
+      0,
+      0,
+      0.55,
+      -0.32,
+      0.065,
+      1,
+      0,
+      0,
+      0
+    ],
+    "qvel": [
+      -0.03537495042704425,
+      -0.00003475505074002403,
+      0.30672737934108285,
+      0.05203561124784893,
+      0.09579714239568876,
+      -0.005617475174850743,
+      -0.10670111230747352,
+      0.10485469445652071,
+      -0.10911932158265943,
+      -0.10365907344188784,
+      0.10459457264819874,
+      -0.10916924443943658,
+      -0.10652654344499499,
+      0.10521285473181524,
+      -0.10945752605450818,
+      -0.1045180394076991,
+      0.10494611228917732,
+      -0.10951165034566275,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "time": 1.1000000000000008
+  },
+  "closed": {
+    "state": "CLOSED",
+    "namespace": "/integration/r2d1f2e224b2d474195d167f0312eaa07/nested/sim",
+    "generation": 2,
+    "lastError": {
+      "code": "TRANSPORT_TIMEOUT",
+      "message": "info deadline exceeded",
+      "topic": null,
+      "phase": "connection",
+      "at": 1795971167415
+    },
+    "activeSubscriptions": 0,
+    "activePublishers": 0,
+    "registered": 0,
+    "metrics": {
+      "sessionsOpened": 2,
+      "sessionsClosed": 2,
+      "connectAttempts": 2,
+      "concurrentAttempts": 0,
+      "maxConcurrentAttempts": 1,
+      "registrationAttempts": 28,
+      "staleEvents": 0,
+      "listenerErrors": 0,
+      "probeBusy": 0
+    },
+    "handles": []
+  },
+  "cancelledFromUi": true,
+  "cleanupSnapshot": {
+    "state": "CLOSED",
+    "namespace": "/integration/r2d1f2e224b2d474195d167f0312eaa07/nested/sim",
+    "generation": 0,
+    "lastError": null,
+    "activeSubscriptions": 0,
+    "activePublishers": 0,
+    "registered": 0,
+    "metrics": {
+      "sessionsOpened": 0,
+      "sessionsClosed": 0,
+      "connectAttempts": 1,
+      "concurrentAttempts": 0,
+      "maxConcurrentAttempts": 1,
+      "registrationAttempts": 0,
+      "staleEvents": 0,
+      "listenerErrors": 0,
+      "probeBusy": 0
+    },
+    "handles": []
+  },
+  "finished": "2026-11-29T16:53:01.056Z"
+}

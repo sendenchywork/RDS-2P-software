@@ -1,0 +1,11 @@
+{
+    auto_https disable_redirects
+}
+https://{$LAN_HOST}:8443 {
+    tls internal
+    reverse_proxy web:8080
+}
+https://{$LAN_HOST}:8444 {
+    tls internal
+    reverse_proxy remote-api:10000
+}

@@ -88,13 +88,14 @@ The Worker posts one sample per subscription and waits for an ACK after the appl
 
 | Profile | Pending queue | Zenoh options |
 | --- | --- | --- |
-| `control`, `retained` | Latest one | reliable, block |
+| `control` | FIFO 1024 at transport ingress; one validated motor target state before physics | reliable, block |
+| `retained` | Latest one | reliable, block |
 | `telemetry`, `image` | Latest one | best effort, drop |
 | `test_reliable` | FIFO 1024 | reliable, block |
 
 There is at most one delivered sample being processed per subscription. Latest-mode replacement increments `coalesced`; it is not reported as network loss. FIFO overflow increments `overflows`, reports `QUEUE_OVERFLOW` and drops the incoming sample. Diagnostics report both current and peak queue size. Worker subscription-error notifications are throttled while the previous sample remains in flight.
 
-The generic queue holds transport payloads. Application validation and the motor module's one pending valid command group are separate; motor control and partial-target preservation are integrated at stage 5. The full DDS/QoS/history profiles are accepted at stage 4. At this stage profile options are Zenoh settings plus browser queue policy. `retained` includes the official advanced-publisher latest-cache query verified in stage 1; its complete integration is tested at stage 4.
+The generic queue holds transport payloads. Application validation and the motor module's one pending valid command group are separate; motor control and partial-target preservation are integrated at stage 5. Stage 4 verifies the full offered/requested [DDS/QoS/history mapping](../../../../docker/zenoh-native/README.md). Profile options are Zenoh settings plus browser queue policy, not direct DDS configuration. In particular the stock bridge offers a RELIABLE DDS writer to a BEST_EFFORT native reader. `retained` includes the official latest-cache query and is verified before/after reconnect with a single native ROS publication. DDS durability and the cache query can both deliver the saved value; callback uniqueness between them is not guaranteed.
 
 Each subscriber gets a private binary copy before Worker transfer. Transferring one consumer's ArrayBuffer leaves other subscribers' bytes intact. Publishing also transfers a private copy, preserving the caller's buffer. Typed subscription limits come from the codec; raw subscriptions do not inherit those typed limits. Generic resource limits: 128 active handles, 32 state listeners, 128 in-flight transport RPC requests. Excess operations return an explicit resource/busy error rather than entering an unbounded queue.
 

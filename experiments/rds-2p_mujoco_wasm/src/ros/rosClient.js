@@ -21,7 +21,7 @@ export function rosNameToKey(fullName) {
 
 // These select Zenoh delivery and bounded browser queues. DDS QoS is verified separately in stage 4.
 export const ROS_PROFILES = Object.freeze({
-  control: Object.freeze({ reliability: 'reliable', congestionControl: 'block', mode: 'latest', capacity: 1 }),
+  control: Object.freeze({ reliability: 'reliable', congestionControl: 'block', mode: 'fifo', capacity: 1024 }),
   telemetry: Object.freeze({ reliability: 'best_effort', congestionControl: 'drop', mode: 'latest', capacity: 1 }),
   image: Object.freeze({ reliability: 'best_effort', congestionControl: 'drop', mode: 'latest', capacity: 1 }),
   retained: Object.freeze({ reliability: 'reliable', congestionControl: 'block', mode: 'latest', capacity: 1, history: true }),
@@ -76,7 +76,7 @@ export function createRosClient({ endpoint, namespace = '/', codecs, onError,
   function snapshot() {
     const active = [...handles];
     return { state, namespace, generation, lastError: lastError && { ...lastError },
-      activeSubscriptions: active.filter(handle => handle.kind === 'subscribe').length,
+      activeSubscriptions: active.filter(handle => handle.kind !== 'publisher').length,
       activePublishers: active.filter(handle => handle.kind === 'publisher').length,
       registered: active.filter(handle => handle.status === 'REGISTERED').length,
       metrics: { ...metrics }, handles: active.map(handleSnapshot) };
@@ -151,10 +151,10 @@ export function createRosClient({ endpoint, namespace = '/', codecs, onError,
     registration.promise = (async () => {
       let resource;
       try {
-        if (handle.kind === 'subscribe') resource = await context.transport.subscribe(handle.key,
-          { ...ROS_PROFILES[handle.profile], maxPayloadBytes: handle.raw ? Infinity : codecs.maxBytes(handle.type) },
+        if (handle.kind !== 'publisher') resource = await context.transport.subscribe(handle.key,
+          { ...ROS_PROFILES[handle.profile], history: handle.history, maxPayloadBytes: handle.raw ? Infinity : codecs.maxBytes(handle.type) },
           (bytes, metadata, stats) => receive(handle, context, token, bytes, metadata, stats),
-          (failure, stats) => { if (valid(context, handle, token)) { if (stats) Object.assign(handle.metrics, stats); report(failure, handle, 'subscription'); } });
+          (failure, stats) => { if (valid(context, handle, token)) { if (stats) Object.assign(handle.metrics, stats); report(failure, handle, 'subscription'); } }, handle.kind === 'liveliness' ? 'liveliness' : 'subscribe');
         else resource = await context.transport.declarePublisher(handle.key, ROS_PROFILES[handle.profile]);
         if (!valid(context, handle, token)) { await resource.close().catch(() => {}); return; }
         handle.resource = resource;
@@ -214,14 +214,16 @@ export function createRosClient({ endpoint, namespace = '/', codecs, onError,
   }
   async function makeHandle(kind, options) {
     if (state === 'CLOSED') throw error('CLIENT_CLOSED', 'Client is closed');
-    const topic = resolveRosName(options.topic, namespace);
+    const liveliness = kind === 'liveliness';
+    if (liveliness && (typeof options.key !== 'string' || !options.key || options.key.length > 1024)) throw error('INVALID_KEY', 'Expected a bounded liveliness key expression');
+    const topic = liveliness ? options.key : resolveRosName(options.topic, namespace);
     const raw = options.raw === true, profile = options.profile ?? 'test_reliable';
     if (!Object.hasOwn(ROS_PROFILES, profile)) throw error('INVALID_PROFILE', `Unknown profile ${profile}`);
     if (!raw && (!codecs || !codecs.has(options.type))) throw error('MISSING_SCHEMA', `No generated schema for ${options.type}`);
-    if (kind === 'subscribe' && typeof options.onMessage !== 'function') throw error('INVALID_CALLBACK', 'Subscription requires onMessage');
+    if (kind !== 'publisher' && typeof options.onMessage !== 'function') throw error('INVALID_CALLBACK', 'Subscription requires onMessage');
     if (options.validate !== undefined && typeof options.validate !== 'function') throw error('INVALID_VALIDATOR', 'validate must be a synchronous function');
     if (handles.size >= 128) throw error('RESOURCE_LIMIT', 'At most 128 active handles per client');
-    const handle = { kind, topic, key: rosNameToKey(topic), raw, type: raw ? null : options.type,
+    const handle = { kind, topic, key: liveliness ? topic : rosNameToKey(topic), raw, type: raw ? null : options.type, history: options.history,
       profile, onMessage: options.onMessage, onError: options.onError, validate: options.validate,
       closed: false, generation: 0, status: 'PENDING', lastMessageAt: null, lastError: null,
       metrics: { received: 0, decoded: 0, delivered: 0, decodeErrors: 0, rejected: 0, callbackErrors: 0,
@@ -272,6 +274,7 @@ export function createRosClient({ endpoint, namespace = '/', codecs, onError,
     },
     subscribe: options => makeHandle('subscribe', options),
     subscribeRaw: options => makeHandle('subscribe', { ...options, raw: true }),
+    watchLiveliness: options => makeHandle('liveliness', { ...options, raw: true, profile: 'test_reliable' }),
     publisher: options => makeHandle('publisher', options),
     publisherRaw: options => makeHandle('publisher', { ...options, raw: true }),
     snapshot,

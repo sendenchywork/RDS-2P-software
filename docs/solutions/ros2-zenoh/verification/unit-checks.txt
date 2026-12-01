@@ -1,0 +1,22 @@
+✔ an active capture consumer survives local pause; release restores the hidden view (1.4761ms)
+✔ multiple consumers retain capture until the last release (0.2362ms)
+✔ local resume and active ball following retain their original behavior (0.8427ms)
+✔ stock bridge tokens expose availability; removal and reconnect invalidate it (5.1538ms)
+✔ closed monitor cancels wait; token overflow and registration errors remain explicit (1.5108ms)
+✔ expanded ROS names map once; invalid names never reach the transport (5.487ms)
+✔ offline publication and closed handles fail without queuing; close is idempotent (3.2189ms)
+✔ a failed first registration preserves the original connection waiter across reconnect (514.1462ms)
+✔ session and handle generations suppress stale callbacks and restore each active handle once (519.6953ms)
+✔ client close cancels an unfinished SDK declaration and prevents late callbacks (15.0297ms)
+✔ decode, validation and callback errors are isolated; asynchronous validators are rejected (1.7096ms)
+✔ a late publication result is fenced and is never replayed into a new session (516.9397ms)
+✔ binding groups prevalidate and roll back partially registered resources (2.0929ms)
+✔ local RPC pressure is not a disconnect; reentrant close uses the same completion (59.2951ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1856.7973

@@ -109,10 +109,16 @@ jobs:
         with:
           node-version: "22"
 
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.arch == 'arm64'
+        with:
+          platforms: amd64
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Prepare build context
         run: |
+          node docker/web.mjs install --platform linux/amd64
           chmod +x docker/build_web.sh
           PREPARE_ONLY=1 ./docker/build_web.sh
 
@@ -283,6 +289,11 @@ jobs:
         with:
           node-version: "22"
 
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.arch == 'arm64'
+        with:
+          platforms: amd64
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Login to GHCR
@@ -299,6 +310,7 @@ jobs:
 
       - name: Prepare build context
         run: |
+          node docker/web.mjs install --platform linux/amd64
           chmod +x docker/build_web.sh
           PREPARE_ONLY=1 ./docker/build_web.sh
 

@@ -4,8 +4,9 @@
 слева — блочный конструктор правил (Google Blockly) и голосовой ввод,
 справа — MuJoCo-симулятор робота в браузере.
 
-Для управления виртуальными приводами из ROS 2 Humble и чтения измеренных
-углов через `/joint_states` откройте [инструкцию по Zenoh](tools/zenoh/README.md).
+Управление виртуальными приводами из ROS 2 Humble использует штатный мост и CDR:
+[подготовка и нативное управление моторами](tools/motor-tests/README.md).
+Обратная связь публикуется стандартными ROS-сообщениями: `joint_states` (JointState, 20 Гц модельного времени) и `camera/image_raw/compressed` (CompressedImage/JPEG, до 2 Гц реального времени). Камера включается в панели ROS. Полная подготовка, dev-запуск и release: [docker/WEB.md](../../docker/WEB.md).
 
 Ребёнок собирает правило «ЕСЛИ услышу фразу ТОГДА сделай движение», говорит
 фразу в микрофон, модель **Laya** (ONNX Runtime Web, WebGPU → WASM) выбирает
@@ -93,16 +94,14 @@ assets/               сцена+меши (копия wasm_demo), poses.json, п
 
 ## Docker (веб-образ для любых машин)
 
-Самодостаточный образ: раздаёт приложение, меши, ONNX-политику, модель Laya и
-офлайн-голос Vosk (всё качается на этапе сборки, ROS не нужен):
+Web-образ раздаёт приложение, меши и модели; ROS и штатный Zenoh-транспорт работают в отдельных контейнерах. На хосте нужны Docker и Node.js, установка ROS не требуется:
 
 ```bash
-docker/build_web.sh          # → rds2p/web:latest (WITH_MODELS=0 — лёгкий, без Laya/Vosk)
-docker/run_web.sh            # http://localhost:8080  (PORT=… — другой порт)
+node docker/web.mjs setup
+node docker/web.mjs dev
 ```
 
-Для доступа с других устройств по сети микрофону нужен https — запускайте
-`serve.py --https` (или reverse-proxy с TLS).
+Открыть `http://127.0.0.1:8080/`. Release-сборка, необязательные Laya/Vosk-модели и HTTPS/WSS для сети описаны в [docker/WEB.md](../../docker/WEB.md).
 
 ## Проверка «своих же примеров»
 

@@ -89,7 +89,7 @@ class Handler(SimpleHTTPRequestHandler):
     timeout = 75
 
     def guess_cache(self, path: str) -> str:
-        if path == "/tools/zenoh/dist/receiver.js":
+        if path.startswith("/tools/zenoh/dist/") or path.startswith("/assets/ros/"):
             return "no-cache"
         if any(path.startswith(p) for p in LONG_CACHE_PREFIXES):
             return "public, max-age=31536000, immutable"
@@ -146,7 +146,10 @@ class Handler(SimpleHTTPRequestHandler):
             accept = (self.headers.get("Accept-Encoding") or "").lower()
             range_hdr = self.headers.get("Range")
             gz_path = fs_path + ".gz"
-            send_gz = "gzip" in accept and not range_hdr and os.path.isfile(gz_path)
+            # A bind-mounted edit must not be hidden by an older release .gz.
+            # Source-controlled/generated JS can change while this server runs.
+            send_gz = ("gzip" in accept and not range_hdr and os.path.isfile(gz_path)
+                       and os.stat(gz_path).st_mtime_ns >= os.stat(fs_path).st_mtime_ns)
             body_path = gz_path if send_gz else fs_path
             body_size = os.path.getsize(body_path)
 

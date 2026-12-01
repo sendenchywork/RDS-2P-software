@@ -71,10 +71,10 @@ export async function openZenohTransport({ endpoint, signal, onDisconnect,
   return Object.freeze({
     info: () => request('info'),
     diagnostics: () => request('diagnostics'),
-    async subscribe(key, options, onSample, onError) {
+    async subscribe(key, options, onSample, onError, operation = 'subscribe') {
       const id = ++nextResource;
       subscriptions.set(id, { onSample, onError });
-      try { await request('subscribe', { id, key, options }); }
+      try { await request(operation, { id, key, options }); }
       catch (error) { subscriptions.delete(id); throw error; }
       let closing;
       return Object.freeze({

@@ -2,6 +2,7 @@ import { createRosCodecs } from '../../experiments/rds-2p_mujoco_wasm/src/ros/ro
 import { createRosClient } from '../../experiments/rds-2p_mujoco_wasm/src/ros/rosClient.js';
 import { bindRosTopics } from '../../experiments/rds-2p_mujoco_wasm/src/ros/topicBindings.js';
 import { baseBindings, stringExtension, typeExtension } from './bindings.js';
+import './qos-browser.js';
 
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));

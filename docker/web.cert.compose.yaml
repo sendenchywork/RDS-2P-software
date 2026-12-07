@@ -1,0 +1,14 @@
+services:
+  tls:
+    environment:
+      TLS_CERT: /run/secrets/server.crt
+      TLS_KEY: /run/secrets/server.key
+    volumes:
+      - type: bind
+        source: ${PANDA_TLS_CERT:?Set PANDA_TLS_CERT}
+        target: /run/secrets/server.crt
+        read_only: true
+      - type: bind
+        source: ${PANDA_TLS_KEY:?Set PANDA_TLS_KEY}
+        target: /run/secrets/server.key
+        read_only: true

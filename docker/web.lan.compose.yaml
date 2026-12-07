@@ -3,11 +3,15 @@ services:
     image: caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
     ports:
       - "${LAN_BIND:-0.0.0.0}:${HTTPS_PORT:-8443}:8443"
-      - "${LAN_BIND:-0.0.0.0}:${WSS_PORT:-8444}:8444"
     environment:
       LAN_HOST: ${LAN_HOST:?Set LAN_HOST to the server address used by the browser}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN to the HTTPS origin used by the browser}
     volumes:
       - ./web.Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: bind
+        source: ${PANDA_ACCESS_FILE:?Run node docker/web.mjs auth-init}
+        target: /run/secrets/panda-access.caddy
+        read_only: true
       - tls-data:/data
       - tls-config:/config
     depends_on: [web, remote-api]

@@ -53,6 +53,14 @@ experiments/variants/*
 # Env
 .venv
 .vscode
+.env
+.env.*
+!.env.example
+.certs/
+.rds2p-access/
+*.key
+*.p12
+*.pfx
 
 # Playwright/MCP: скриншоты и прочие артефакты UI-тестов
 .playwright-mcp

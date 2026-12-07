@@ -8,12 +8,19 @@ export function initZenohControl(sim, onModeChange) {
   const query = new URLSearchParams(location.search);
   let client, control, feedback, health, busy = false, previousMode = false, operation = 0, cleaning, lastClientSnapshot;
   let namespace = query.get('namespace') ?? (query.has('sim') ? '/sim/' + query.get('sim') : '/sim/panda');
+  let protectedConnection = false;
   input.value = query.get('zenoh') || `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.hostname}:10000`;
   button.disabled = !sim.player; camera.disabled = true;
   const configuration = fetch('./assets/ros/browser-config.json').then(response => response.ok ? response.json() : null).then(config => {
     if (!config) return;
     if (!query.has('namespace') && !query.has('sim')) namespace = config.namespace;
     if (!query.get('zenoh')) input.value = config.endpoint.replace(/^(wss?)\//, '$1://');
+    if (config.authRequired === true) {
+      protectedConnection = true;
+      input.value = `wss://${location.host}`;
+      document.getElementById('zenoh-connection-fields').hidden = true;
+      document.getElementById('zenoh-secure-note').hidden = false;
+    }
   }).catch(() => {}).finally(() => { document.getElementById('zenoh-topic').textContent = namespace + '/motors/commands'; });
   function render(snapshot = { state: 'LOCAL', enabled: false, connected: false, metrics: {} }) {
     const external = snapshot.enabled;
@@ -47,7 +54,8 @@ export function initZenohControl(sim, onModeChange) {
     try {
       await cleaning; await configuration;
       if (token !== operation) return;
-      const url = new URL(input.value.trim());
+      if (protectedConnection && location.protocol !== 'https:') throw new Error('Откройте защищённую HTTPS-страницу Панды');
+      const url = new URL(protectedConnection ? `wss://${location.host}` : input.value.trim());
       if (!['ws:', 'wss:'].includes(url.protocol) || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('Введите адрес ws://host:port или wss://host:port');
       if (location.protocol === 'https:' && url.protocol !== 'wss:') throw new Error('Для страницы HTTPS нужен адрес wss://');
       status.textContent = 'Подключение к Zenoh…';

@@ -1,11 +1,22 @@
 {
     auto_https disable_redirects
+    default_sni {$LAN_HOST}
 }
 https://{$LAN_HOST}:8443 {
-    tls internal
-    reverse_proxy web:8080
-}
-https://{$LAN_HOST}:8444 {
-    tls internal
-    reverse_proxy remote-api:10000
+    tls {$TLS_CERT:internal} {$TLS_KEY}
+    route {
+        import /run/secrets/panda-access.caddy
+        @foreign_websocket {
+            header Upgrade websocket
+            not header Origin {$PUBLIC_ORIGIN}
+        }
+        respond @foreign_websocket "Origin not allowed" 403
+        @websocket header Upgrade websocket
+        reverse_proxy @websocket remote-api:10000 {
+            header_up -Authorization
+        }
+        reverse_proxy web:8080 {
+            header_up -Authorization
+        }
+    }
 }
